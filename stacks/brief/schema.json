@@ -1,0 +1,132 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "day_summary",
+  "body_insight",
+  "screen_insight",
+  "training_note",
+  "iceland",
+  "world",
+  "security",
+  "tech",
+  "notes"
+ ],
+ "properties": {
+  "day_summary": {
+   "type": "string",
+   "description": "1-2 sentences: the shape of today (weather, first event, what matters). Empty string if nothing useful."
+  },
+  "body_insight": {
+   "type": "string",
+   "description": "1-3 sentences interpreting sleep/HRV/Body Battery/steps vs the 7-day baseline. Empty string if Garmin data is missing."
+  },
+  "training_note": {
+   "type": "string",
+   "description": "1-2 sentences of coaching for today's session given recovery, back feel, weekly count and walks. Empty if no training data."
+  },
+  "screen_insight": {
+   "type": "string",
+   "description": "1-2 sentences on yesterday's phone use with one concrete, non-preachy suggestion. Empty string if no data."
+  },
+  "iceland": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "$ref": "#/$defs/story"
+   }
+  },
+  "world": {
+   "type": "array",
+   "maxItems": 8,
+   "items": {
+    "$ref": "#/$defs/story"
+   }
+  },
+  "tech": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "$ref": "#/$defs/story"
+   }
+  },
+  "security": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "summary",
+     "url",
+     "severity"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "outlet name(s), or the CVE id for a vulnerability that affects the reader's software"
+     },
+     "title": {
+      "type": "string",
+      "description": "headline, ≤ 90 chars, in English"
+     },
+     "summary": {
+      "type": "string",
+      "description": "1-2 sentences: what happened, who is affected, what to do if anything"
+     },
+     "url": {
+      "type": "string"
+     },
+     "severity": {
+      "type": "string",
+      "description": "short tag: breach | ransomware | zero-day · exploited | malware | takedown | policy | affects you | watchlist: <software>"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Anything the reader should know about data quality (e.g. a feed looked stale). Usually empty."
+  }
+ },
+ "$defs": {
+  "story": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "summary",
+    "url",
+    "outlet",
+    "image_query"
+   ],
+   "properties": {
+    "image_query": {
+     "type": "string",
+     "description": "2-4 English words naming the main subject for an illustrative photo if the article has none: a person, place, or concrete thing (e.g. 'Benjamin Netanyahu', 'Cairo highway', 'fishing trawler', 'Reykjavík City Hall'). No abstract words."
+    },
+    "title": {
+     "type": "string",
+     "description": "headline, ≤ 90 chars, in English"
+    },
+    "summary": {
+     "type": "string",
+     "description": "1-2 sentences, ≤ 220 chars, factual, in English"
+    },
+    "url": {
+     "type": "string",
+     "description": "a URL copied verbatim from the input"
+    },
+    "outlet": {
+     "type": "string",
+     "description": "outlet name(s), e.g. 'BBC, DW'"
+    }
+   }
+  }
+ }
+}

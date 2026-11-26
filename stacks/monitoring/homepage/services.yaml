@@ -1,0 +1,64 @@
+# Links use Tailscale names (admin UIs) or the public domain (Jellyfin, Seerr).
+# Widgets talk to the apps over the docker networks; API keys come from .env (HOMEPAGE_VAR_*).
+- Media:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: https://jellyfin.example.com
+        server: homelab
+        container: jellyfin
+    - Seerr:
+        icon: jellyseerr.png
+        href: https://requests.example.com
+        server: homelab
+        container: seerr
+        widget: { type: jellyseerr, url: "http://seerr:5055", key: "{{HOMEPAGE_VAR_SEERR_KEY}}" }
+    - Discord bot:
+        icon: discord.png
+        server: homelab
+        container: doplarr
+
+- Downloads:
+    - Radarr:
+        icon: radarr.png
+        href: http://homelab:7878
+        server: homelab
+        container: radarr
+        widget: { type: radarr, url: "http://radarr:7878", key: "{{HOMEPAGE_VAR_RADARR_KEY}}" }
+    - Sonarr:
+        icon: sonarr.png
+        href: http://homelab:8989
+        server: homelab
+        container: sonarr
+        widget: { type: sonarr, url: "http://sonarr:8989", key: "{{HOMEPAGE_VAR_SONARR_KEY}}" }
+    - Prowlarr:
+        icon: prowlarr.png
+        href: http://homelab:9696
+        server: homelab
+        container: prowlarr
+        widget: { type: prowlarr, url: "http://prowlarr:9696", key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}" }
+    - qBittorrent:
+        icon: qbittorrent.png
+        href: http://homelab:8080
+        server: homelab
+        container: qbittorrent
+    - VPN (Gluetun):
+        icon: gluetun.png
+        server: homelab
+        container: gluetun
+
+- System:
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: http://homelab:3001
+        server: homelab
+        container: uptime-kuma
+    - Scrutiny:
+        icon: scrutiny.png
+        href: http://homelab:8082
+        server: homelab
+        container: scrutiny
+        widget: { type: scrutiny, url: "http://scrutiny:8080" }
+    - Caddy:
+        icon: caddy.png
+        server: homelab
+        container: caddy

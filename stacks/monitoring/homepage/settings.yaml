@@ -1,0 +1,8 @@
+title: homelab
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  Media: { style: row, columns: 3 }
+  Downloads: { style: row, columns: 4 }
+  System: { style: row, columns: 3 }

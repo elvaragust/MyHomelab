@@ -1,0 +1,20 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    restart: unless-stopped
+    user: "${PUID}:${PGID}"
+    group_add:
+      - "${RENDER_GID}"            # access to /dev/dri/renderD128
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128   # Intel i915 (renderD129 = P4000 while installed)
+    environment:
+      TZ: ${TZ}
+      JELLYFIN_PublishedServerUrl: https://jellyfin.example.com
+    volumes:
+      - ${APPDATA}/jellyfin/config:/config
+      - ${APPDATA}/jellyfin/cache:/cache
+      - ${DATA}/media:/data/media:ro   # read-only: Jellyfin only reads; Radarr/Sonarr write
+    ports:
+      - "8096:8096"                # LAN + Tailscale (router does not forward it); public goes via Caddy
+    networks: [proxy, arr]          # arr → Radarr/Sonarr can notify Jellyfin; Seerr reaches it on either

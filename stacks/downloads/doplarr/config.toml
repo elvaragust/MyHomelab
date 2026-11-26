@@ -1,0 +1,14 @@
+# Doplarr (doplarr_rs) — Discord bot: /request media <title> → Seerr → Radarr/Sonarr
+# Secrets come from the container environment (.env): DISCORD_TOKEN, SEERR_API_KEY
+discord_token = "${DISCORD_TOKEN}"
+log_level = "info"
+public_followup = true      # announce successful requests in the channel
+
+[[backends]]
+media = "media"             # → /request media <title>  (movies + shows)
+
+[backends.config.Seerr]
+url = "http://seerr:5055"
+api_key = "${SEERR_API_KEY}"
+# No fallback_user_id: only Discord users linked to a Seerr account can request
+# (Seerr → profile → Settings → Notifications → Discord → Discord User ID).

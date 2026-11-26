@@ -1,0 +1,1224 @@
+{
+ "_source": "Photos hand-picked 2026-11-25 from free-exercise-db (public domain), Wikimedia Commons and Openverse (CC) — candidates from stacks/brief/tools/find_exercise_images.py, reviewed by eye. Proxied + cached by the brief server. Animated GIFs from ExerciseDB v1 (oss.exercisedb.dev, free/no key), matched by name and reviewed by eye.",
+ "exercises": {
+  "trap_bar_dl": {
+   "id": "Trap_Bar_Deadlift",
+   "frames": 5,
+   "steps": [
+    "For this exercise load a trap bar, also known as a hex bar, to an appropriate weight resting on the ground. Stand in the center of the apparatus and grasp both handles.",
+    "Lower your hips, look forward with your head and keep your chest up.",
+    "Begin the movement by driving through the heels and extend your hips and knees. Avoid rounding your back at all times.",
+    "At the completion of the movement, lower the weight back to the ground under control."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Trap_Bar_Deadlift/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Trap_Bar_Deadlift/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://live.staticflickr.com/3540/3768785331_2498d6a842_b.jpg",
+     "credit": "JohnCalnan · BY-NC-SA"
+    },
+    {
+     "url": "https://live.staticflickr.com/65535/54045868195_6f3c1b9980_b.jpg",
+     "credit": "personaltrainertoronto · BY-ND"
+    },
+    {
+     "url": "https://live.staticflickr.com/65535/54045868135_007125a678_b.jpg",
+     "credit": "personaltrainertoronto · BY-ND"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/jQGwmxN.gif",
+    "name": "trap bar deadlift"
+   }
+  },
+  "hip_thrust": {
+   "id": "Barbell_Hip_Thrust",
+   "frames": 2,
+   "steps": [
+    "Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.",
+    "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.",
+    "Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/qg2PGl6.gif",
+    "name": "Barbell Glute Bridge Two-Leg On Bench"
+   }
+  },
+  "bss": {
+   "id": "Split_Squat_with_Dumbbells",
+   "frames": 3,
+   "steps": [
+    "Position yourself into a staggered stance with the rear foot elevated and front foot forward.",
+    "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.",
+    "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture througout the movement. Keep the front knee in line with the foot as you perform the exercise.",
+    "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
+   ],
+   "muscles": [
+    "quadriceps"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://live.staticflickr.com/5646/30483465153_21e3b93e1d_b.jpg",
+     "credit": "superkimbo · BY-NC-SA"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/wWFspEi.gif",
+    "name": "smith single leg split squat"
+   }
+  },
+  "ham_curl": {
+   "id": "Seated_Leg_Curl",
+   "frames": 2,
+   "steps": [
+    "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.",
+    "Place the back of lower leg on top of padded lever (just a few inches under the calves) and secure the lap pad against your thighs, just above the knees. Then grasp the side handles on the machine as you point your toes straight (or you can also use any of the other two stances) and ensure that the legs are fully straight right in front of you. This will be your starting position.",
+    "As you exhale, pull the machine lever as far as possible to the back of your thighs by flexing at the knees. Keep your torso stationary at all times. Hold the contracted position for a second.",
+    "Slowly return to the starting position as you breathe in."
+   ],
+   "muscles": [
+    "hamstrings"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/Zg3XY7P.gif",
+    "name": "Machine Seated Leg Curl"
+   }
+  },
+  "pallof": {
+   "id": "Pallof_Press",
+   "frames": 3,
+   "steps": [
+    "Connect a standard handle to a tower, and—if possible—position the cable to shoulder height. If not, a low pulley will suffice.",
+    "With your side to the cable, grab the handle with both hands and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable.",
+    "With your feet positioned hip-width apart and knees slightly bent, hold the cable to the middle of your chest. This will be your starting position.",
+    "Press the cable away from your chest, fully extending both arms. You core should be tight and engaged."
+   ],
+   "muscles": [
+    "abdominals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://live.staticflickr.com/65535/33893473958_f1f0693000.jpg",
+     "credit": "Strenght and Health Science · BY-NC-ND"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/9pa4H5m.gif",
+    "name": "band horizontal pallof press"
+   }
+  },
+  "db_bench": {
+   "id": "Dumbbell_Bench_Press",
+   "frames": 3,
+   "steps": [
+    "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+    "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+    "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+    "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it."
+   ],
+   "muscles": [
+    "chest"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Personal_training_dumbbell_chest_press.jpg/960px-Personal_training_dumbbell_chest_press.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/SpYC0Kp.gif",
+    "name": "dumbbell bench press"
+   }
+  },
+  "cs_row": {
+   "id": "Dumbbell_Incline_Row",
+   "frames": 2,
+   "steps": [
+    "Using a neutral grip, lean into an incline bench.",
+    "Take a dumbbell in each hand with a neutral grip, beginning with the arms straight. This will be your starting position.",
+    "Retract the shoulder blades and flex the elbows to row the dumbbells to your side.",
+    "Pause at the top of the motion, and then return to the starting position."
+   ],
+   "muscles": [
+    "upper back"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/7vG5o25.gif",
+    "name": "dumbbell incline row"
+   }
+  },
+  "landmine": {
+   "id": "Single-Arm_Linear_Jammer",
+   "frames": 3,
+   "steps": [
+    "Position a bar into a landmine or securely anchor it in a corner. Load the bar to an appropriate weight.",
+    "Raise the bar from the floor, taking it to your shoulders with one or both hands. Adopt a wide stance. This will be your starting position.",
+    "Perform the movement by extending the elbow, pressing the weight up. Move explosively, extending the hips and knees fully to produce maximal force.",
+    "Return to the starting position."
+   ],
+   "muscles": [
+    "shoulders"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Linear_Jammer/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Linear_Jammer/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://live.staticflickr.com/856/42031003220_59cc762cc8_b.jpg",
+     "credit": "personaltrainertoronto · BY"
+    }
+   ]
+  },
+  "lat_pd": {
+   "id": "Wide-Grip_Lat_Pulldown",
+   "frames": 5,
+   "steps": [
+    "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+    "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+    "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+    "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms."
+   ],
+   "muscles": [
+    "latissimus dorsi"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/PulldownMachineExercise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Amer-Lat-Pulldown.jpg/960px-Amer-Lat-Pulldown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY-SA 4.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Girl_doing_lat_pulldown_exercise.jpg/960px-Girl_doing_lat_pulldown_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/4c9BhzB.gif",
+    "name": "cable lateral pulldown with v-bar"
+   }
+  },
+  "face_pull": {
+   "id": "Face_Pull",
+   "frames": 2,
+   "steps": [
+    "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+   ],
+   "muscles": [
+    "shoulders"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ]
+  },
+  "dead_bug": {
+   "id": "Dead_Bug",
+   "frames": 2,
+   "steps": [
+    "Begin lying on your back with your hands extended above you toward the ceiling.",
+    "Bring your feet, knees, and hips up to 90 degrees.",
+    "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.",
+    "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground."
+   ],
+   "muscles": [
+    "abdominals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/iny3m5y.gif",
+    "name": "dead bug"
+   }
+  },
+  "goblet": {
+   "id": "Goblet_Squat",
+   "frames": 2,
+   "steps": [
+    "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
+    "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
+    "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+   ],
+   "muscles": [
+    "quadriceps"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/yn8yg1r.gif",
+    "name": "dumbbell goblet squat"
+   }
+  },
+  "step_up": {
+   "id": "Dumbbell_Step_Ups",
+   "frames": 2,
+   "steps": [
+    "Stand up straight while holding a dumbbell on each hand (palms facing the side of your legs).",
+    "Place the right foot on the elevated platform. Step on the platform by extending the hip and the knee of your right leg. Use the heel mainly to lift the rest of your body up and place the foot of the left leg on the platform as well. Breathe out as you execute the force required to come up.",
+    "Step down with the left leg by flexing the hip and knee of the right leg as you inhale. Return to the original standing position by placing the right foot of to next to the left foot on the initial position.",
+    "Repeat with the right leg for the recommended amount of repetitions and then perform with the left leg."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/aXtJhlg.gif",
+    "name": "dumbbell step-up"
+   }
+  },
+  "sl_rdl": {
+   "id": "Kettlebell_One-Legged_Deadlift",
+   "frames": 2,
+   "steps": [
+    "Hold a kettlebell by the handle in one hand. Stand on one leg, on the same side that you hold the kettlebell.",
+    "Keeping that knee slightly bent, perform a stiff legged deadlift by bending at the hip, extending your free leg behind you for balance.",
+    "Continue lowering the kettlebell until you are parallel to the ground, and then return to the upright position."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/gKozT8X.gif",
+    "name": "dumbbell single leg deadlift"
+   }
+  },
+  "calf": {
+   "id": "Standing_Calf_Raises",
+   "frames": 3,
+   "steps": [
+    "Adjust the padded lever of the calf raise machine to fit your height.",
+    "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
+    "Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.",
+    "Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched."
+   ],
+   "muscles": [
+    "calves"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/DumbbellStandingCalfRaise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/dPmaUaU.gif",
+    "name": "dumbbell standing calf raise"
+   }
+  },
+  "side_plank_load": {
+   "id": "Side_Bridge",
+   "frames": 5,
+   "steps": [],
+   "muscles": [
+    "abdominals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Side_Plank.jpg/960px-Side_Plank.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Side-plank-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Side_Plank_Yogi.jpg/960px-Side_Plank_Yogi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY-SA 4.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/RKjH6Lt.gif",
+    "name": "side bridge"
+   }
+  },
+  "pullup": {
+   "id": "Band_Assisted_Pull-Up",
+   "frames": 5,
+   "steps": [
+    "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
+    "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.",
+    "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.",
+    "After a brief pause, return to the starting position."
+   ],
+   "muscles": [
+    "latissimus dorsi"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pull-ups_exercise_from_back.jpg/960px-Pull-ups_exercise_from_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Girl_doing_pull-ups_-_48441668177.jpg/960px-Girl_doing_pull-ups_-_48441668177.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/2008_CrossFit_Games_-_athletes_performing_a_chest-to-bar_pull-up.jpg/960px-2008_CrossFit_Games_-_athletes_performing_a_chest-to-bar_pull-up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/0V2YQjW.gif",
+    "name": "Pull-Up (Neutral Grip)"
+   }
+  },
+  "seated_press": {
+   "id": "Seated_Dumbbell_Press",
+   "frames": 2,
+   "steps": [
+    "Grab a couple of dumbbells and sit on a military press bench or a utility bench that has a back support on it as you place the dumbbells upright on top of your thighs.",
+    "Clean the dumbbells up one at a time by using your thighs to bring the dumbbells up to shoulder height at each side.",
+    "Rotate the wrists so that the palms of your hands are facing forward. This is your starting position.",
+    "As you exhale, push the dumbbells up until they touch at the top."
+   ],
+   "muscles": [
+    "shoulders"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/znQUdHY.gif",
+    "name": "dumbbell seated shoulder press"
+   }
+  },
+  "cable_row": {
+   "id": "Seated_One-arm_Cable_Pulley_Rows",
+   "frames": 5,
+   "steps": [
+    "To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+    "Lean over as you keep the natural alignment of your back and grab the single handle attachment with your left arm using a palms-down grip.",
+    "With your arm extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lat as you hold the bar in front of you. The right arm can be kept by the waist. This is the starting position of the exercise.",
+    "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it as you rotate the wrist, so that by the time your hand is by your abdominals it is in a neutral position (palms facing the torso). Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard."
+   ],
+   "muscles": [
+    "upper back"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Cable-seated-rows-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cable-seated-rows-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Woman_using_a_seated_cable_row_machine_at_the_gym.jpg/960px-Woman_using_a_seated_cable_row_machine_at_the_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/fUBheHs.gif",
+    "name": "cable seated row"
+   }
+  },
+  "pushup": {
+   "id": "Pushups",
+   "frames": 2,
+   "steps": [
+    "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
+    "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+    "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+    "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+   ],
+   "muscles": [
+    "pectorals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/I4hDWkc.gif",
+    "name": "push-up"
+   }
+  },
+  "stir_pot": {
+   "id": "Plank",
+   "frames": 5,
+   "steps": [
+    "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
+    "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+   ],
+   "muscles": [
+    "abdominals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Plank.jpg/960px-Plank.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Girl_exercising_doing_plank_on_stability_ball.jpg/960px-Girl_exercising_doing_plank_on_stability_ball.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Personal_training_plank_exercise_instruction.jpg/960px-Personal_training_plank_exercise_instruction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/VBAWRPG.gif",
+    "name": "weighted front plank"
+   }
+  },
+  "side_plank": {
+   "id": "Side_Bridge",
+   "frames": 4,
+   "steps": [],
+   "muscles": [
+    "abdominals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Side_Plank.jpg/960px-Side_Plank.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY-SA 3.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Side_Plank_Yogi.jpg/960px-Side_Plank_Yogi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY-SA 4.0"
+    }
+   ],
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/RKjH6Lt.gif",
+    "name": "side bridge"
+   }
+  },
+  "bird_dog": {
+   "steps": [],
+   "muscles": [],
+   "images": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Bird_dog_exercise.jpg/960px-Bird_dog_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Girl_doing_bird_dog_yoga_pose.jpg/960px-Girl_doing_bird_dog_yoga_pose.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Girl_doing_bird_dog_yoga_pose_2.jpg/960px-Girl_doing_bird_dog_yoga_pose_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "credit": "Wikimedia Commons · CC BY 2.0"
+    }
+   ],
+   "frames": 3
+  },
+  "suitcase_hold": {
+   "steps": [],
+   "muscles": [],
+   "images": [],
+   "frames": 0
+  },
+  "farmer_hold": {
+   "steps": [],
+   "muscles": [],
+   "images": [],
+   "frames": 0
+  },
+  "curl_up": {
+   "steps": [
+    "Settle onto your back with your knees bent and feet planted.",
+    "Set your hands behind your head with your elbows pointing outwards.",
+    "Set the pelvis and keep the neck relaxed before curling upward.",
+    "Curl your rib cage toward your pelvis, letting the abdominals move the torso.",
+    "Leave a little space between the chin and chest; keep the movement in the torso."
+   ],
+   "muscles": [
+    "abdominals"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/g2oKspu.gif",
+    "name": "curl-up"
+   }
+  },
+  "db_rdl": {
+   "steps": [],
+   "muscles": [],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/rR0LJzx.gif",
+    "name": "dumbbell romanian deadlift"
+   }
+  },
+  "cable_pull_through": {
+   "steps": [
+    "Stand facing away from the low pulley with the rope passing between your legs.",
+    "Take hold of the rope attachment with both hands and step forward, creating tension in the cable.",
+    "Unlock the knees and brace the abdomen before moving the hips back.",
+    "Push the hips back while keeping the load close and the spine steady.",
+    "Keep the weight close to the legs and stop when the back would begin to round."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/OM46QHm.gif",
+    "name": "cable pull through (with rope)"
+   }
+  },
+  "glute_bridge_march": {
+   "steps": [
+    "Settle onto your back with your knees bent and feet planted.",
+    "Tighten your glutes and lift your hips off the ground, forming a straight line from your knees to your shoulders.",
+    "Plant the feet and keep the ribs from flaring as the hips prepare to rise.",
+    "Press through the feet and lift your hips until your torso and thighs line up.",
+    "Stop when the hips line up with the torso; do not arch higher through the lower back."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/GibBPPg.gif",
+    "name": "glute bridge march"
+   }
+  },
+  "hip_abd": {
+   "steps": [
+    "Set the seat height so that your knees are at a 90-degree angle.",
+    "Take a seat on the machine with your back against the backrest and your feet on the footrests.",
+    "Square the pelvis before moving the working leg.",
+    "Open the knees or legs against resistance without shifting your torso.",
+    "Move only as far as the pelvis can remain steady."
+   ],
+   "muscles": [
+    "abductors"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/CHpahtl.gif",
+    "name": "Machine Seated Hip Abduction"
+   }
+  },
+  "hip_add": {
+   "steps": [
+    "Fit the seat to your body, then settle into the machine.",
+    "Set your feet on the footrests and Hold the handles for stability.",
+    "Square the pelvis before moving the working leg.",
+    "Draw the working leg inward against resistance without leaning sideways.",
+    "Move only as far as the pelvis can remain steady."
+   ],
+   "muscles": [
+    "adductors"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/oHsrypV.gif",
+    "name": "Machine Seated Hip Adduction"
+   }
+  },
+  "split_squat": {
+   "steps": [
+    "Stand and set your feet about shoulder width.",
+    "Step forward with one foot and place it about two feet in front of the other foot.",
+    "Brace the abdomen and spread pressure across the whole foot.",
+    "Bend at the hips and knees to lower, keeping your feet grounded and knees tracking with the toes.",
+    "Drive upward with the chest and hips rising together; keep the knees from collapsing inward."
+   ],
+   "muscles": [
+    "quadriceps"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/9E25EOx.gif",
+    "name": "split squats"
+   }
+  },
+  "rev_lunge": {
+   "steps": [
+    "Stand and set your feet about shoulder width and hold a barbell across your upper back.",
+    "Step backward with your right foot, landing on the ball of your foot.",
+    "Set your stance wide enough to balance before bending either knee.",
+    "Step into the movement and bend both knees, keeping your front foot planted.",
+    "Keep the front foot planted and avoid collapsing inward at the knee."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/62Nw60O.gif",
+    "name": "barbell rear lunge"
+   }
+  },
+  "leg_press": {
+   "steps": [
+    "Set the seat and footplate of the sled machine to a comfortable position.",
+    "Take a seat on the sled machine with your back against the backrest and your feet about shoulder width on the footplate.",
+    "Set your feet firmly on the plate and keep the hips against the seat.",
+    "Bend the knees to bring the platform toward you, then press it away through the feet.",
+    "Stop the descent before the hips lift from the seat."
+   ],
+   "muscles": [
+    "glutes"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "frames": 2,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/10Z2DXU.gif",
+    "name": "sled 45° leg press"
+   }
+  },
+  "leg_ext": {
+   "steps": [
+    "Set the seat height and backrest of the machine to fit your body.",
+    "Take a seat on the machine with your back against the backrest and your feet on the footpad.",
+    "Set the pad just above the ankles and keep the thighs against the seat.",
+    "Straighten your knees to lift the pad, keeping your hips against the seat.",
+    "Lift without swinging and avoid snapping the knees straight."
+   ],
+   "muscles": [
+    "quadriceps"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "frames": 2,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/my33uHU.gif",
+    "name": "Machine Leg Extension"
+   }
+  },
+  "lying_leg_curl": {
+   "steps": [
+    "Set the machine to fit your body and select the desired weight.",
+    "Position yourself face down on the machine with your legs straight and your heels against the padded lever.",
+    "Line the knees up with the machine or bench edge before starting the curl.",
+    "Bend your knees to draw the pad toward you without lifting your hips from the support.",
+    "Keep the hips still while the knees bend."
+   ],
+   "muscles": [
+    "hamstrings"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/17lJ1kr.gif",
+    "name": "Machine Lying Leg Curl"
+   }
+  },
+  "seated_calf": {
+   "steps": [
+    "Set the seat height so that your knees are soft and your feet are flat on the footplate.",
+    "Set your toes on the footplate with your heels hanging off the edge.",
+    "Let the ankles move freely while the rest of the body stays quiet.",
+    "Rise through the balls of your feet, lifting the heels as high as you can without rocking.",
+    "Pause at the top without rolling the ankles outward."
+   ],
+   "muscles": [
+    "calves"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/bOOdeyc.gif",
+    "name": "Machine Seated Calf Raise"
+   }
+  },
+  "incline_db": {
+   "steps": [
+    "Angle the bench to roughly 45 degrees.",
+    "Take a seat on the bench with your back against the pad and feet planted.",
+    "Brace the torso and align the wrists with the forearms.",
+    "Press the weight or handles away while keeping your trunk braced.",
+    "Keep the wrists stacked and use a shoulder path that feels natural."
+   ],
+   "muscles": [
+    "pectorals"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/B3Rxp6L.gif",
+    "name": "Dumbbell Incline Bench Press"
+   }
+  },
+  "chest_press": {
+   "steps": [
+    "Fit the seat to your body, then settle into the machine.",
+    "Hold the handles with palms facing down and position your elbows at a 90-degree angle.",
+    "Brace the torso and align the wrists with the forearms.",
+    "Press the weight or handles away while keeping your trunk braced.",
+    "Keep the wrists stacked and use a shoulder path that feels natural."
+   ],
+   "muscles": [
+    "pectorals"
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "frames": 2,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/DOoWcnA.gif",
+    "name": "Machine Chest Press"
+   }
+  },
+  "machine_row": {
+   "steps": [
+    "Set the seat height and footrests to a comfortable position.",
+    "Take a seat on the machine with your chest against the pad and your feet on the footrests.",
+    "Set the torso and allow the arms to reach forward without rounding excessively.",
+    "Draw your elbows back and bring the handle or weight toward your torso.",
+    "Bring the elbows back without jerking the torso."
+   ],
+   "muscles": [
+    "upper back"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/7I6LNUG.gif",
+    "name": "Machine Seated Row"
+   }
+  },
+  "db_row": {
+   "steps": [],
+   "muscles": [],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+     "credit": "free-exercise-db · public domain"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg",
+     "credit": "free-exercise-db · public domain"
+    }
+   ],
+   "frames": 2
+  },
+  "machine_press": {
+   "steps": [
+    "Fit the seat to your body, then settle into the machine.",
+    "Hold the handles with palms facing down and position your hands at shoulder level.",
+    "Brace the torso and align the wrists with the forearms.",
+    "Press the weight or handles away while keeping your trunk braced.",
+    "Keep the wrists stacked and use a shoulder path that feels natural."
+   ],
+   "muscles": [
+    "deltoids"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/dNFYIU1.gif",
+    "name": "Machine Shoulder Press"
+   }
+  },
+  "hk_press": {
+   "steps": [
+    "Stand and set your feet about shoulder width and hold a dumbbell in one hand at shoulder level, palm facing forward.",
+    "Brace your trunk and press the dumbbell straight up overhead, fully extending your arm.",
+    "Brace the torso and align the wrists with the forearms.",
+    "Press the weight or handles away while keeping your trunk braced.",
+    "Keep both shoulders level and resist turning toward the working arm."
+   ],
+   "muscles": [
+    "deltoids"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/1TkiAFK.gif",
+    "name": "Dumbbell Single-Arm Shoulder Press"
+   }
+  },
+  "machine_pd": {
+   "steps": [
+    "Fit the seat to your body, then settle into the machine.",
+    "Hold the handles with palms facing down, just beyond shoulder width.",
+    "Sit tall and set the shoulders before drawing the handle down.",
+    "Pull the handle down by driving your elbows toward your ribs; keep your torso steady.",
+    "Pull with the elbows rather than leaning far back to move the handle."
+   ],
+   "muscles": [
+    "latissimus dorsi"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/7F1DVzn.gif",
+    "name": "Machine Front Pulldown"
+   }
+  },
+  "assisted_pu": {
+   "steps": [
+    "Set the leverage machine to your desired resistance level.",
+    "Step onto the foot platform and grip the handles with palms facing down, just beyond shoulder width.",
+    "Begin from a controlled hang with the shoulders active rather than slack.",
+    "Pull your elbows down and bring your upper chest toward the bar without kicking your legs.",
+    "Avoid swinging the legs to clear the bar."
+   ],
+   "muscles": [
+    "latissimus dorsi"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/MaMuGH6.gif",
+    "name": "Machine Assisted Pull-Up"
+   }
+  },
+  "rev_fly_machine": {
+   "steps": [
+    "Fit the seat to your body, then settle into the machine.",
+    "Hold the handles with palms facing down and keep your arms soft.",
+    "Keep a soft elbow bend and set the shoulders before moving the arms.",
+    "Open your arms out and back with a slight elbow bend, drawing the shoulder blades together.",
+    "Keep the elbow angle nearly unchanged through the arc."
+   ],
+   "muscles": [
+    "deltoids"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/myfUsKf.gif",
+    "name": "Machine Seated Reverse Fly"
+   }
+  },
+  "db_rear_delt": {
+   "steps": [
+    "Plant both feet while seated on a bench; your back straight.",
+    "Take a dumbbell in one hand with your palm facing inwards.",
+    "Keep a soft elbow bend and set the shoulders before moving the arms.",
+    "Open your arms out and back with a slight elbow bend, drawing the shoulder blades together.",
+    "Keep both shoulders level and resist turning toward the working arm."
+   ],
+   "muscles": [
+    "deltoids"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/e25F58f.gif",
+    "name": "Dumbbell Single-Arm Reverse Fly (With Support)"
+   }
+  },
+  "lat_raise": {
+   "steps": [
+    "Stand and set your feet about shoulder width and hold a dumbbell in each hand, palms facing your body.",
+    "Keep your spine in a comfortable neutral position and Brace your trunk.",
+    "Start with a manageable load and a small bend in the elbows.",
+    "Raise the arms out to the sides to about shoulder height without leaning or shrugging.",
+    "Stop near shoulder height rather than shrugging to lift higher."
+   ],
+   "muscles": [
+    "deltoids"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/DsgkuIt.gif",
+    "name": "dumbbell lateral raise"
+   }
+  },
+  "machine_lat_raise": {
+   "steps": [
+    "Fit the seat to your body, then settle into the machine.",
+    "Hold the handles with palms facing down and keep your arms straight.",
+    "Start with a manageable load and a small bend in the elbows.",
+    "Raise the arms out to the sides to about shoulder height without leaning or shrugging.",
+    "Stop near shoulder height rather than shrugging to lift higher."
+   ],
+   "muscles": [
+    "deltoids"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/dRTfGZT.gif",
+    "name": "Machine Lateral Raise"
+   }
+  },
+  "db_curl": {
+   "steps": [
+    "Stand tall with a dumbbell in each hand, palms facing forward and arms straight.",
+    "With your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+    "Set the shoulders and upper arms before bending the elbows.",
+    "Bend your elbows to bring the weight toward your shoulders without swinging your torso.",
+    "Keep the torso quiet and let the elbow bend lift the weight."
+   ],
+   "muscles": [
+    "biceps"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/3s4NnTh.gif",
+    "name": "dumbbell standing biceps curl"
+   }
+  },
+  "hammer_curl": {
+   "steps": [
+    "Stand tall with a dumbbell in each hand, palms facing your torso.",
+    "Hold your elbows near your torso and rotate the palms of your hands until they are facing forward.",
+    "Set the shoulders and upper arms before bending the elbows.",
+    "Curl with palms facing each other and elbows near your sides; avoid rocking back.",
+    "Keep the palms facing each other and the wrists straight."
+   ],
+   "muscles": [
+    "biceps"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/2NpxjC1.gif",
+    "name": "dumbbell hammer curl"
+   }
+  },
+  "pushdown": {
+   "steps": [
+    "Connect a rope attachment to a high pulley on a cable machine.",
+    "Face the machine with your feet about shoulder width and a slight bend in your knees.",
+    "Stand far enough from the stack for the cable to stay taut.",
+    "Keep your elbows near your ribs and straighten your arms against the cable.",
+    "Keep the elbows close to the body instead of letting the shoulders swing."
+   ],
+   "muscles": [
+    "triceps"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/dU605di.gif",
+    "name": "cable pushdown (with rope attachment)"
+   }
+  },
+  "machine_dip": {
+   "steps": [
+    "Set the seat height so that your feet are flat on the ground and your knees are at a 90-degree angle.",
+    "Hold the handles of the leverage machine with your palms facing down and your arms straight.",
+    "Set the shoulders down and keep the elbows pointed mostly behind you.",
+    "Bend the elbows to lower between the supports; stop at a comfortable shoulder depth.",
+    "Choose a depth that lets the shoulders stay comfortable."
+   ],
+   "muscles": [
+    "triceps"
+   ],
+   "images": [],
+   "frames": 0,
+   "gif": {
+    "url": "https://static.exercisedb.dev/media/BRImeP8.gif",
+    "name": "Machine Seated Dip"
+   }
+  }
+ }
+}

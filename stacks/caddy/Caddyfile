@@ -1,0 +1,51 @@
+# Certificates via Let's Encrypt; only 443 is forwarded, so Caddy uses the TLS-ALPN challenge.
+{
+	# CrowdSec bouncer: drop requests from IPs banned by the crowdsec container (fails open if it's down)
+	crowdsec {
+		api_url http://crowdsec:8080
+		api_key {env.CROWDSEC_BOUNCER_KEY}
+		ticker_interval 15s
+	}
+	order crowdsec first
+}
+
+(common) {
+	crowdsec
+	encode zstd gzip
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+jellyfin.example.com {
+	import common
+	# Plugins (Jellyfin Enhanced) inject their script into the web page at request time, but Jellyfin still sends
+	# the original file's ETag → phones/TVs got "304 Not Modified" and kept the old page without the plugin.
+	# Dropping the conditional headers makes every client fetch the current page (it is tiny).
+	@jfindex path /web/ /web/index.html
+	request_header @jfindex -If-None-Match
+	request_header @jfindex -If-Modified-Since
+	reverse_proxy jellyfin:8096
+}
+
+# Seerr — friends request movies/shows (log in with their Jellyfin account)
+requests.example.com {
+	import common
+	reverse_proxy seerr:5055
+}
+
+# Minecraft modpack download page (the game itself is TCP 25565, not through Caddy)
+mc.example.com {
+	import common
+	handle /*.mrpack {
+		root * /srv/mc-packs
+		file_server
+	}
+	handle {
+		root * /srv/mc-site
+		file_server
+	}
+}

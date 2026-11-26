@@ -1,0 +1,58 @@
+# Stream Deck integration. The deck is plugged into the owner's Windows desktop (desktop-pc); a plugin
+# there polls this API over Tailscale and draws the keys. Plugin source: stacks/deck/plugin/.
+#   deck-api  http://homelab:8765  (tailnet only: `tailscale serve --bg --http=8765 http://127.0.0.1:8765`)
+#     GET  /v1/status                    host, disks, containers, Jellyfin, downloads, requests, Minecraft, backup
+#     POST /v1/actions/restart/<name>    only containers listed in DECK_RESTARTABLE
+#     POST /v1/actions/jellyfin-scan
+#     GET  /plugin                       download the packed plugin (double-click on the desktop to install)
+#   Every /v1 call needs `Authorization: Bearer $DECK_API_TOKEN` (.env).
+
+services:
+  deck-api:
+    build: ./api
+    image: homelab/deck-api:1
+    container_name: deck-api
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [default, arr, socket, deck-socket]   # default = minecraft; arr = jellyfin, radarr, sonarr, seerr
+    depends_on: [deck-socket-proxy]
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      TZ: ${TZ}
+      DECK_API_TOKEN: ${DECK_API_TOKEN:?set DECK_API_TOKEN in .env (openssl rand -hex 32)}
+      # Containers a key may restart (hold the key 1 s). Anything else is refused by the API.
+      DECK_RESTARTABLE: jellyfin,qbittorrent,gluetun,radarr,sonarr,prowlarr,bazarr,seerr,cleanuparr,doplarr,minecraft
+      JELLYFIN_API_KEY: ${JELLYFIN_API_KEY:-}
+      RADARR_API_KEY: ${RADARR_API_KEY:-}
+      SONARR_API_KEY: ${SONARR_API_KEY:-}
+      SEERR_API_KEY: ${SEERR_API_KEY:-}
+    volumes:
+      - ${DATA}/media:/data:ro                       # only for disk usage of the 4 TB drive
+      - ${GAMES}/minecraft-bmc5:/mc:ro               # only for the .paused marker (never ping a paused server)
+      - ${APPDATA}/deck:/state:ro                    # backup-last-success, touched by backup/backup.sh
+      - ./plugin/dist:/plugin:ro                     # packed plugin served at /plugin
+
+  # Docker API for deck-api's restart action ONLY: GET is limited to nothing useful, POST is off, and
+  # ALLOW_RESTARTS opens just /containers/<name>/(stop|restart|kill). Reachable from deck-api alone.
+  deck-socket-proxy:
+    image: lscr.io/linuxserver/socket-proxy:3.4.7-r0-ls104
+    container_name: deck-socket-proxy
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/run]
+    networks: [deck-socket]
+    environment:
+      ALLOW_RESTARTS: 1
+      CONTAINERS: 0
+      POST: 0
+      PING: 1
+      VERSION: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+networks:
+  deck-socket:
+    internal: true   # arr + socket are defined in the downloads / monitoring stacks

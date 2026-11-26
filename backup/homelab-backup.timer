@@ -1,0 +1,10 @@
+[Unit]
+Description=Homelab backup, twice a week (Wed + Sun)
+
+[Timer]
+OnCalendar=Wed,Sun 04:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

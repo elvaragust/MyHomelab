@@ -1,0 +1,5 @@
+# Caddy JSON access log (shared volume, see compose.yaml)
+filenames:
+  - /var/log/caddy/access.log
+labels:
+  type: caddy

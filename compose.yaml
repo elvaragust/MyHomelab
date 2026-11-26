@@ -1,0 +1,19 @@
+# Root project: `cd /srv/homelab && docker compose up -d [service]`
+# Each service keeps its own file under stacks/; shared vars come from ./.env
+name: homelab
+
+include:
+  - path: stacks/caddy/compose.yaml
+    env_file: .env
+  - path: stacks/jellyfin/compose.yaml
+    env_file: .env
+  - path: stacks/downloads/compose.yaml
+    env_file: .env
+  - path: stacks/monitoring/compose.yaml
+    env_file: .env
+  - path: stacks/minecraft/compose.yaml
+    env_file: .env
+  - path: stacks/deck/compose.yaml
+    env_file: .env
+  - path: stacks/brief/compose.yaml
+    env_file: .env

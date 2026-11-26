@@ -1,0 +1,11 @@
+# Secrets — never commit
+.env
+*.env
+!.env.example
+secrets/
+
+# Local tooling
+stacks/monitoring/homepage/logs/
+
+# Python
+__pycache__/

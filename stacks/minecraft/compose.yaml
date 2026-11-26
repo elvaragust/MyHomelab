@@ -1,0 +1,48 @@
+# Phase 7 — Minecraft Java server: custom pack = Better MC 5 (NeoForge 1.21.1) + Create Aeronautics.
+# The pack is built by pack/build_pack.py → /srv/games/packs/homelab-bmc5-aero.mrpack; players import
+# that same file into the Modrinth App. To change mods: edit build_pack.py, bump PACK_VERSION, rebuild,
+# `docker compose up -d minecraft`, send players the new file.
+# Manual server config (lives in the world folder, not in git):
+#   config/sable-common.toml: disable_udp_pipeline = true — Sable's UDP channel made the server fail
+#   to bind 25565 ("Address already in use"). Ships sync over TCP instead (slightly higher latency).
+# Public: mc.example.com:25565 (router forwards TCP 25565). Whitelist + online-mode = only real,
+# listed accounts can join. Console: `docker exec -i minecraft rcon-cli` (e.g. `whitelist add Name`).
+services:
+  minecraft:
+    image: itzg/minecraft-server:2026.10.1-java21
+    container_name: minecraft
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TZ: ${TZ}
+      UID: ${PUID}
+      GID: ${PGID}
+      TYPE: MODRINTH
+      MODRINTH_MODPACK: /packs/homelab-bmc5-aero.mrpack
+      MEMORY: 10G                      # ~260 mods + Create (box has 32 GB)
+      USE_AIKAR_FLAGS: "true"
+      # Idle = frozen: with 0 players for 10 min the Java process is paused (0 % CPU, RAM stays allocated).
+      # Any connection to 25565 (server-list ping or join) wakes it in a few seconds. Marker file while
+      # paused: <world>/.paused (backup.sh checks it — rcon hangs on a paused server).
+      ENABLE_AUTOPAUSE: "true"
+      AUTOPAUSE_TIMEOUT_EST: 600       # seconds after the last player leaves
+      AUTOPAUSE_TIMEOUT_INIT: 600      # seconds after start with nobody joining
+      AUTOPAUSE_TIMEOUT_KN: 120        # seconds after a ping that wasn't followed by a join
+      MAX_TICK_TIME: -1                # watchdog off — it would kill the server on resume
+      MOTD: "My homelab"
+      DIFFICULTY: normal
+      VIEW_DISTANCE: 10
+      SIMULATION_DISTANCE: 8
+      SPAWN_PROTECTION: 0
+      ONLINE_MODE: "true"
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      WHITELIST: ${MC_WHITELIST:-}     # comma-separated Minecraft names, in .env
+      OPS: ${MC_OPS:-}
+    volumes:
+      - ${GAMES}/minecraft-bmc5:/data
+      - ${GAMES}/packs:/packs:ro

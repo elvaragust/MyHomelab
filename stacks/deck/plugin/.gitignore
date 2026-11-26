@@ -1,0 +1,6 @@
+node_modules/
+build/
+*.sdPlugin/bin/
+*.sdPlugin/logs/
+dist/*
+!dist/.gitkeep

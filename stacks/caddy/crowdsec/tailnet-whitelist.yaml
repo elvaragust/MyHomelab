@@ -1,0 +1,7 @@
+# Never ban Tailscale (CGNAT range) — LAN/private ranges are covered by crowdsecurity/whitelists
+name: homelab/tailnet-whitelist
+description: "Whitelist Tailscale addresses"
+whitelist:
+  reason: "tailnet"
+  cidr:
+    - "100.64.0.0/10"

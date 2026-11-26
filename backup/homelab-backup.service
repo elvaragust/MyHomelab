@@ -1,0 +1,17 @@
+[Unit]
+Description=Homelab restic backup (appdata + games → Google Drive)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+User=homelab
+Group=homelab
+SupplementaryGroups=docker
+# Read any file (root-owned Caddy certs) without being root
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+ExecStart=/srv/homelab/backup/backup.sh
+Nice=10
+IOSchedulingClass=idle
+

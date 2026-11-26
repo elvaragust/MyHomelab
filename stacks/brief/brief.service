@@ -1,0 +1,15 @@
+[Unit]
+Description=Daily brief → Discord (stacks/brief/run.sh)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+User=homelab
+Group=homelab
+SupplementaryGroups=docker
+Environment=HOME=/home/homelab
+ExecStart=/srv/homelab/stacks/brief/run.sh
+TimeoutStartSec=20min
+Nice=5

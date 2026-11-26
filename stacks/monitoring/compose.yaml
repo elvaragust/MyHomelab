@@ -1,0 +1,126 @@
+# Phase 6 — monitoring. All UIs bind to 127.0.0.1 and are reached over Tailscale (`tailscale serve`).
+# Alerts go to a private Discord channel via DISCORD_ALERT_WEBHOOK (.env).
+#   Uptime Kuma  http://homelab:3001   service up/down checks
+#   Scrutiny     http://homelab:8082   disk SMART history + alerts
+#   Homepage     http://homelab:3000   dashboard
+#   diun         (no UI)               notifies when new image versions are released
+
+services:
+  # Read-only Docker API for homepage/uptime-kuma/diun — they never get the real socket.
+  socket-proxy:
+    image: lscr.io/linuxserver/socket-proxy:3.4.7-r0-ls104
+    container_name: socket-proxy
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/run]
+    networks: [socket]
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1        # diun
+      INFO: 1
+      PING: 1
+      VERSION: 1
+      POST: 0          # no writes (start/stop/exec) at all
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.9
+    container_name: uptime-kuma
+    restart: unless-stopped
+    networks: [proxy, arr, socket, monitoring]   # reaches jellyfin, seerr, *arr, gluetun, scrutiny by name
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${APPDATA}/uptime-kuma:/app/data
+
+  scrutiny:
+    image: ghcr.io/analogj/scrutiny:v0.9.5-omnibus
+    container_name: scrutiny
+    restart: unless-stopped
+    networks: [monitoring]
+    ports:
+      - "127.0.0.1:8082:8080"          # 8080 is taken by qBittorrent
+    cap_add: [SYS_RAWIO]
+    devices:
+      - /dev/sda    # both disks; letters can swap between boots — Scrutiny identifies them by serial
+      - /dev/sdb
+    environment:
+      TZ: ${TZ}
+      COLLECTOR_CRON_SCHEDULE: "0 */6 * * *"
+      SCRUTINY_NOTIFY_URLS: ${ALERT_SHOUTRRR_URL:?run the alert setup in PLAN.md Phase 6}
+    volumes:
+      - /run/udev:/run/udev:ro
+      - ${APPDATA}/scrutiny/config:/opt/scrutiny/config
+      - ${APPDATA}/scrutiny/influxdb:/opt/scrutiny/influxdb
+
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.7.0
+    container_name: homepage
+    restart: unless-stopped
+    networks: [arr, socket, monitoring]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      HOMEPAGE_ALLOWED_HOSTS: homelab:3000,homelab.your-tailnet.ts.net:3000,localhost:3000,127.0.0.1:3000
+      HOMEPAGE_VAR_RADARR_KEY: ${RADARR_API_KEY:-}
+      HOMEPAGE_VAR_SONARR_KEY: ${SONARR_API_KEY:-}
+      HOMEPAGE_VAR_PROWLARR_KEY: ${PROWLARR_API_KEY:-}
+      HOMEPAGE_VAR_SEERR_KEY: ${SEERR_API_KEY:-}
+    volumes:
+      - ./homepage:/app/config
+      - ${DATA}:/data:ro               # disk usage widget
+
+  diun:
+    image: crazymax/diun:4.33.1
+    container_name: diun
+    restart: unless-stopped
+    networks: [socket, monitoring]   # socket is internal-only; monitoring gives internet for registries
+    depends_on: [socket-proxy]
+    hostname: homelab
+    environment:
+      TZ: ${TZ}
+      DIUN_WATCH_SCHEDULE: "0 18 * * *"
+      DIUN_WATCH_FIRSTCHECKNOTIF: "false"
+      DIUN_PROVIDERS_DOCKER_ENDPOINT: tcp://socket-proxy:2375
+      DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: "true"
+      # Versions are pinned → also watch the repo for NEW version tags (not just digest changes)
+      DIUN_DEFAULTS_WATCHREPO: "true"
+      DIUN_DEFAULTS_NOTIFYON: new
+      DIUN_DEFAULTS_SORTTAGS: semver
+      DIUN_DEFAULTS_MAXTAGS: 5
+      DIUN_DEFAULTS_INCLUDETAGS: '^v?\d+(\.\d+){1,2}(-omnibus)?$$'
+      DIUN_NOTIF_DISCORD_WEBHOOKURL: ${DISCORD_ALERT_WEBHOOK:?set DISCORD_ALERT_WEBHOOK in .env}
+      DIUN_NOTIF_DISCORD_RENDERFIELDS: "false"
+    volumes:
+      - ${APPDATA}/diun:/data
+
+  # Dead-man's switch: pings Healthchecks.io every minute. If the pings stop (power cut, internet down,
+  # server frozen) Healthchecks.io — which runs OUTSIDE this box — alerts Discord. Does nothing until
+  # HEALTHCHECK_PING_URL is set in .env.
+  heartbeat:
+    image: curlimages/curl:8.17.0
+    container_name: heartbeat
+    restart: unless-stopped
+    networks: [monitoring]
+    environment:
+      PING_URL: ${HEALTHCHECK_PING_URL:-}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        [ -n "$$PING_URL" ] || { echo "HEALTHCHECK_PING_URL not set - idle"; exec sleep infinity; }
+        echo "heartbeat started"
+        while :; do
+          curl -fsS -m 10 --retry 3 -o /dev/null "$$PING_URL" || echo "$$(date) ping failed"
+          sleep 60
+        done
+
+networks:
+  socket:
+    internal: true    # socket-proxy is never reachable from outside
+  monitoring:

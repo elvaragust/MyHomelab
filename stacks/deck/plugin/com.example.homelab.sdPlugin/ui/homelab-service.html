@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+	<head lang="en">
+		<meta charset="utf-8" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Container">
+			<sdpi-select setting="container" placeholder="Pick a container">
+				<optgroup label="Hold 1 s to restart">
+					<option value="jellyfin">jellyfin</option>
+					<option value="qbittorrent">qbittorrent</option>
+					<option value="gluetun">gluetun (VPN)</option>
+					<option value="radarr">radarr</option>
+					<option value="sonarr">sonarr</option>
+					<option value="prowlarr">prowlarr</option>
+					<option value="bazarr">bazarr</option>
+					<option value="seerr">seerr</option>
+					<option value="cleanuparr">cleanuparr</option>
+					<option value="doplarr">doplarr (Discord bot)</option>
+					<option value="minecraft">minecraft</option>
+				</optgroup>
+				<optgroup label="Status only">
+					<option value="caddy">caddy</option>
+					<option value="crowdsec">crowdsec</option>
+					<option value="cloudflare-ddns">cloudflare-ddns</option>
+					<option value="uptime-kuma">uptime-kuma</option>
+					<option value="scrutiny">scrutiny</option>
+					<option value="homepage">homepage</option>
+					<option value="flaresolverr">flaresolverr</option>
+				</optgroup>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Open on press">
+			<sdpi-textfield setting="url" placeholder="optional, e.g. http://homelab:7878"></sdpi-textfield>
+		</sdpi-item>
+
+		<sdpi-item label="&#8203;"><b>Connection (shared by all homelab keys)</b></sdpi-item>
+		<sdpi-item label="API address">
+			<sdpi-textfield setting="apiUrl" global placeholder="http://homelab:8765"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="API token">
+			<sdpi-password setting="apiToken" global></sdpi-password>
+		</sdpi-item>
+	</body>
+</html>

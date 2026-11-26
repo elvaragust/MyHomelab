@@ -1,0 +1,13 @@
+[Unit]
+Description=Block scanner networks from the Minecraft port (DOCKER-USER chain)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/srv/homelab/system/mc-blocklist.sh
+
+[Install]
+WantedBy=docker.service

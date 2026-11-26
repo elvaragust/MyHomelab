@@ -1,0 +1,60 @@
+services:
+  caddy:
+    image: homelab/caddy:2.11.9-crowdsec0.14.1   # built locally from ./Dockerfile
+    build: .
+    pull_policy: build
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"              # HTTP/3
+    environment:
+      TZ: ${TZ}
+      CROWDSEC_BOUNCER_KEY: ${CROWDSEC_BOUNCER_KEY:?set CROWDSEC_BOUNCER_KEY in .env}
+    labels:
+      diun.enable: "false"        # local build — watch caddy + the bouncer releases by hand
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${APPDATA}/caddy/data:/data       # certificates — back up
+      - ${APPDATA}/caddy/config:/config
+      - ${APPDATA}/caddy/logs:/var/log/caddy   # read by CrowdSec
+      - ./mc-site:/srv/mc-site:ro              # modpack page (index.html)
+      - ${GAMES}/packs:/srv/mc-packs:ro         # the .mrpack itself
+    networks: [proxy]
+
+  # CrowdSec engine: reads Caddy's access log, bans scanners/brute-forcers; Caddy enforces the bans.
+  # Also pulls the community blocklist of known-bad IPs. `docker exec crowdsec cscli decisions list`
+  crowdsec:
+    image: crowdsecurity/crowdsec:v1.8.1
+    container_name: crowdsec
+    restart: unless-stopped
+    networks: [proxy]
+    environment:
+      TZ: ${TZ}
+      COLLECTIONS: crowdsecurity/caddy crowdsecurity/http-cve crowdsecurity/whitelist-good-actors
+      BOUNCER_KEY_caddy: ${CROWDSEC_BOUNCER_KEY:?set CROWDSEC_BOUNCER_KEY in .env}
+    volumes:
+      - ./crowdsec/acquis.yaml:/etc/crowdsec/acquis.d/caddy.yaml:ro
+      - ./crowdsec/tailnet-whitelist.yaml:/etc/crowdsec/parsers/s02-enrich/tailnet-whitelist.yaml:ro
+      - ${APPDATA}/crowdsec/data:/var/lib/crowdsec/data
+      - ${APPDATA}/crowdsec/config:/etc/crowdsec
+      - ${APPDATA}/caddy/logs:/var/log/caddy:ro
+
+  cloudflare-ddns:
+    image: favonia/cloudflare-ddns:1.18.0
+    container_name: cloudflare-ddns
+    restart: unless-stopped
+    user: "${PUID}:${PGID}"
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN in .env}
+      DOMAINS: jellyfin.example.com,requests.example.com,mc.example.com
+      PROXIED: "false"             # grey cloud — Cloudflare ToS forbids video through the proxy
+      IP6_PROVIDER: none           # no IPv6 at home
+
+networks:
+  proxy:
+    name: proxy

@@ -1,0 +1,55 @@
+# Daily brief — a personal "TLDR" posted to Discord #daily-brief every morning (docs/daily-brief.md).
+#
+#   brief   long-running container: phone webhook receiver (Life Dashboard Companion → screen time +
+#           Health Connect) at http://127.0.0.1:8770 (tailnet: `tailscale serve --bg --https=8770 http://127.0.0.1:8770`),
+#           plus the CLI used by stacks/brief/run.sh:
+#             docker compose exec -T brief python -m brief collect      → /state/runs/<date>/input.json
+#             (host) claude -p … (subscription, no API key)             → /state/runs/<date>/claude.json
+#             docker compose exec -T brief python -m brief deliver      → Discord
+#           Schedule: stacks/brief/brief.timer (07:00 daily) → brief.service → run.sh
+#   State:  ${APPDATA}/brief  (sqlite, Garmin bearer token cache, Google OAuth token, run artifacts)
+#   One-time: `docker compose exec brief python -m brief google-auth` (see docs/daily-brief.md)
+
+services:
+  brief:
+    build: ./app
+    image: homelab/brief:1
+    container_name: brief
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "${PUID}:${PGID}"
+    networks: [default, arr]                     # arr = seerr, jellyfin, radarr, sonarr
+    ports:
+      - "127.0.0.1:8770:8770"                    # ingest endpoint (phone) — published on the tailnet by tailscale serve
+      - "127.0.0.1:8089:8089"                    # only listens during `brief google-auth`
+    environment:
+      TZ: ${TZ}
+      HOME: /state
+      BRIEF_STATE: /state
+      BRIEF_INGEST_SECRET: ${BRIEF_INGEST_SECRET:?set BRIEF_INGEST_SECRET in .env (openssl rand -hex 32)}
+      GARMIN_PERSONAL_API_KEY: ${GARMIN_PERSONAL_API_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      SEERR_API_KEY: ${SEERR_API_KEY:-}
+      JELLYFIN_API_KEY: ${JELLYFIN_API_KEY:-}
+      RADARR_API_KEY: ${RADARR_API_KEY:-}
+      SONARR_API_KEY: ${SONARR_API_KEY:-}
+      GUARDIAN_API_KEY: ${GUARDIAN_API_KEY:-}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+      DISCORD_BRIEF_WEBHOOK: ${DISCORD_BRIEF_WEBHOOK:-}
+      BRIEF_LAT: ${BRIEF_LAT:-64.1466}           # Reykjavík
+      BRIEF_LON: ${BRIEF_LON:--21.9426}
+      BRIEF_PAPER_NAME: ${BRIEF_PAPER_NAME:-Morgunpósturinn}
+      BRIEF_PUBLIC_URL: ${BRIEF_PUBLIC_URL:-https://homelab.your-tailnet.ts.net:8770}   # link in the Discord teaser
+      BRIEF_DISCORD_MODE: ${BRIEF_DISCORD_MODE:-link}                                 # link = teaser + link, full = every section as embeds
+    volumes:
+      - ${APPDATA}/brief:/state
+    command: ["python", "-m", "brief", "serve"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8770/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s

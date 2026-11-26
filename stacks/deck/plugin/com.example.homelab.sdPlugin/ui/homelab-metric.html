@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+	<head lang="en">
+		<meta charset="utf-8" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Show">
+			<sdpi-select setting="metric" default="overview">
+				<option value="overview">Overall health (OK / problems)</option>
+				<option value="cpu">CPU usage</option>
+				<option value="ram">Memory usage</option>
+				<option value="temp">CPU temperature</option>
+				<option value="ssd">SSD space (apps)</option>
+				<option value="data">4 TB space (media)</option>
+				<option value="containers">Containers running</option>
+				<option value="jellyfin">Jellyfin streams</option>
+				<option value="downloads">Downloads in progress</option>
+				<option value="requests">Seerr requests to approve</option>
+				<option value="minecraft">Minecraft players</option>
+				<option value="backup">Time since last backup</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Open on press">
+			<sdpi-textfield setting="url" placeholder="leave empty for the default page"></sdpi-textfield>
+		</sdpi-item>
+
+		<sdpi-item label="&#8203;"><b>Connection (shared by all homelab keys)</b></sdpi-item>
+		<sdpi-item label="API address">
+			<sdpi-textfield setting="apiUrl" global placeholder="http://homelab:8765"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="API token">
+			<sdpi-password setting="apiToken" global></sdpi-password>
+		</sdpi-item>
+	</body>
+</html>

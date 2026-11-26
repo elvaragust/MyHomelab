@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ paper_name }} — {{ date_long }}</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3eee3; --paper-2:#eae3d3; --ink:#1b1917; --ink-2:#4a4540; --ink-3:#7a736b; --rule:#1b1917; --hair:#b9b0a0;
+  --red:#9c2a24; --gold:#8a6d1f; --photo-dim:1;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --display:"Playfair Display", "Times New Roman", serif;
+  --sans:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#17150f; --paper-2:#1f1c15; --ink:#e8e0cf; --ink-2:#bfb6a3; --ink-3:#8a8273; --rule:#d9d0bd; --hair:#4a4538; --red:#d2574f; --gold:#c9a64a; --photo-dim:.86; }
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.45;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(0,0,0,.035) .6px, transparent .6px);background-size:3px 3px;}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sheet{max-width:1180px;margin:0 auto;padding:12px 16px 48px}
+.topbar{display:flex;justify-content:space-between;gap:12px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--hair);padding:5px 0}
+.topbar span{white-space:nowrap}
+.masthead{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:14px;padding:18px 0 10px}
+.masthead h1{font-family:var(--display);font-weight:900;font-size:clamp(44px,8vw,96px);line-height:.95;margin:0;text-align:center;letter-spacing:-.01em}
+.masthead h1 small{display:block;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.ear{border:1px solid var(--rule);padding:8px 10px;font-family:var(--sans);font-size:13px;line-height:1.35;max-width:230px;min-height:84px}
+.ear.right{justify-self:end;text-align:right}
+.ear b{font-family:var(--display);font-weight:700;font-size:26px;display:block;line-height:1;margin-bottom:3px}
+.ear .k{color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;display:block;margin-bottom:4px}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.dateline b{font-weight:600}
+.morning-line{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(18px,2.3vw,23px);line-height:1.35;padding:16px 0 14px;border-bottom:1px solid var(--hair);margin:0}
+.morning-line::first-letter{font-size:1.9em;font-style:normal;font-weight:700;float:left;line-height:.8;padding:6px 6px 0 0}
+.front{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.78fr);gap:0 28px;padding-top:18px}
+.col{min-width:0}
+.col + .col{border-left:1px solid var(--hair);padding-left:28px}
+.kicker{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border-top:2px solid var(--rule);padding-top:5px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.kicker em{font-style:normal;font-weight:400;color:var(--ink-3);letter-spacing:.08em}
+.photo{margin:0 0 10px}
+.photo img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.05) brightness(var(--photo-dim));border:1px solid var(--hair)}
+.photo figcaption{font-family:var(--sans);font-size:11px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-top:4px;text-align:right}
+.lead h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+.lead .deck{font-size:19px;line-height:1.4;margin:0 0 8px}
+.byline{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.story{padding:10px 0;border-bottom:1px solid var(--hair)}
+.story:last-child{border-bottom:0}
+.story h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;margin:0 0 5px}
+.story p{margin:0 0 4px}
+.story.has-photo{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.story.has-photo .photo{margin:0}
+.photo figcaption.illus{text-align:left;font-size:9.5px;margin-top:2px}
+.story.has-photo .photo img{aspect-ratio:1/1;object-fit:cover}
+.ledger{font-size:15px}
+.ledger h4{font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.ledger h4:first-child{margin-top:0}
+.ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:3px 0;border-bottom:1px dotted var(--hair);vertical-align:top}
+.ledger td:last-child{text-align:right;white-space:nowrap}
+.ledger td.lbl{color:var(--ink-2)}
+.delta{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-left:4px}
+.delta.good{color:#2f6b3a}.delta.bad{color:var(--red)}
+.note{font-style:italic;color:var(--ink-2);margin:8px 0 0;font-size:14.5px}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:3px 0;border-bottom:1px dotted var(--hair)}
+.events .t{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13.5px;padding-top:2px}
+.events .cal{color:var(--ink-3);font-size:13px;font-family:var(--sans)}
+.almanac li{grid-template-columns:72px 1fr}
+.almanac .when{font-family:var(--sans);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.bars{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
+.bars li{display:grid;grid-template-columns:92px 1fr 48px;gap:8px;align-items:center;padding:2px 0}
+.bars .bar{height:9px;background:var(--ink);opacity:.85}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.empty{font-style:italic;color:var(--ink-3)}
+.section{margin-top:28px;border-top:3px double var(--rule);padding-top:8px}
+.section .kicker{border-top:0;padding-top:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.grid2 > * + *{border-left:1px solid var(--hair);padding-left:28px}
+.bulletin .item{padding:8px 0;border-bottom:1px solid var(--hair)}
+.bulletin .item:last-child{border-bottom:0}
+.bulletin .id{font-family:var(--sans);font-weight:600;letter-spacing:.04em}
+.bulletin .sev{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:1px 6px;white-space:nowrap;display:inline-block;margin-bottom:2px}
+.bulletin h3{font-family:var(--display);font-size:18px;font-weight:700;margin:3px 0 4px;line-height:1.25}
+.bulletin p{margin:0;font-size:15.5px}
+.wire{counter-reset:w}
+.wire .item{counter-increment:w;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.wire .item::before{content:counter(w);font-family:var(--display);font-weight:900;font-size:22px;line-height:1;color:var(--ink-3)}
+.wire h3{font-family:var(--display);font-size:17.5px;font-weight:700;margin:0 0 3px;line-height:1.25}
+.wire p{margin:0;font-size:15px}
+.wire .src{font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
+.posters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.posters figure{margin:0}
+.posters img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(var(--photo-dim));border:1px solid var(--hair)}
+.posters .ph{width:100%;aspect-ratio:2/3;border:1px solid var(--hair);background:var(--paper-2);display:grid;place-items:center;font-family:var(--display);font-size:28px;color:var(--ink-3)}
+.posters figcaption{font-family:var(--sans);font-size:12px;line-height:1.25;margin-top:4px}
+.posters .st{color:var(--ink-3);font-size:11px;display:block}
+.listing{list-style:none;margin:0;padding:0;font-size:15px}
+.listing li{padding:6px 0;border-bottom:1px dotted var(--hair)}
+.listing a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
+.listing .ok{color:#2f6b3a;font-family:var(--sans);font-size:11px;margin-left:6px}
+.training h2{font-family:var(--display);font-size:clamp(24px,3vw,32px);margin:0 0 6px;line-height:1.1}
+.tr-focus{font-weight:500;font-style:italic;color:var(--ink-2);font-size:.7em}
+.tr-head{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
+.tr-ready{margin:0 0 6px;padding-left:10px;border-left:3px solid var(--ink)}
+.tr-ready.light,.tr-ready.recovery{border-color:var(--red)} .tr-ready.good{border-color:#2f6b3a}
+.tr-week{font-family:var(--sans);font-size:14px;border:1px solid var(--rule);padding:8px 10px}
+.tr-week .k{display:block;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;margin-bottom:3px}
+.tr-week b{font-family:var(--display);font-size:20px}
+.tr-log{display:inline-block;margin-top:8px;border:1px solid var(--ink);padding:6px 10px;font-weight:600;text-decoration:none}
+.tr-log:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.tr-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.tr-table th{font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-align:left;border-bottom:1px solid var(--rule);padding:4px 8px 4px 0}
+.tr-table td{border-bottom:1px dotted var(--hair);padding:6px 8px 6px 0;vertical-align:top}
+.tr-table td:nth-child(2),.tr-table td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr-table .cue{font-size:13px;font-style:italic;color:var(--ink-3);white-space:normal}
+.tr-foot{font-size:14.5px;margin:10px 0 0;color:var(--ink-2)}
+@media (max-width:640px){.tr-head{grid-template-columns:minmax(0,1fr)}.tr-table td:nth-child(2),.tr-table td:nth-child(3){white-space:normal}}
+.appnav{display:none}
+@media (max-width:640px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .appnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;justify-content:space-around;background:var(--paper);border-top:1px solid var(--rule);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .appnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);text-decoration:none;min-height:44px;justify-content:center}
+  .appnav a.on{color:var(--ink);font-weight:600}
+  .appnav svg{width:22px;height:22px}
+  .tr-thumb{width:52px}
+}
+.tr-thumb{width:64px;padding-right:10px!important}
+.tr-thumb img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--hair);background:#fff}
+@media print{.appnav{display:none}}
+.colophon{margin-top:36px;border-top:3px double var(--rule);padding-top:8px;font-family:var(--sans);font-size:12px;color:var(--ink-3);letter-spacing:.04em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.errata{margin-top:14px;border:1px solid var(--hair);padding:8px 12px;font-size:14px}
+.errata h5{font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 4px}
+.errata ul{margin:0;padding-left:18px}
+.model-missing{border:1px dashed var(--red);padding:8px 12px;margin:14px 0;font-family:var(--sans);font-size:13px;color:var(--red)}
+@media (max-width: 900px){
+  .front{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .front .col:nth-child(3){grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid var(--hair);margin-top:18px;padding-top:14px}
+  .posters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 640px){
+  body{font-size:16px}
+  .sheet{padding:8px 14px 40px}
+  .topbar{font-size:10.5px;overflow:hidden}
+  .topbar span:nth-child(2){display:none}
+  .masthead{grid-template-columns:1fr 1fr;gap:10px}
+  .masthead h1{grid-column:1 / -1;grid-row:1}
+  .ear{max-width:none;min-height:0}
+  .front{grid-template-columns:minmax(0,1fr);gap:0}
+  .col + .col{border-left:0;padding-left:0;border-top:1px solid var(--hair);margin-top:18px;padding-top:14px}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .grid2 > * + *{border-left:0;padding-left:0;margin-top:18px}
+  .story.has-photo{grid-template-columns:80px 1fr}
+}
+@media print{ body{background:#fff} .photo img,.posters img{filter:grayscale(1)} }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="topbar">
+    <span>Reykjavík · Vol. {{ volume }} · No. {{ issue }}</span>
+    <span>{% if weather %}{{ weather.today.summary }} · {{ weather.today.t_min|r }}–{{ weather.today.t_max|r }} °C{% endif %}</span>
+    <span>Printed {{ printed_at }}</span>
+  </div>
+
+  <header class="masthead">
+    <div class="ear">
+      {% if weather %}
+      <span class="k">Weather today</span>
+      <b>{{ weather.today.t_min|r }}–{{ weather.today.t_max|r }}°</b>
+      {{ weather.today.summary }} · wind {{ weather.today.wind_max_ms|r }} m/s, gusts {{ weather.today.gust_max_ms|r }}<br>
+      {{ "%.1f"|format(weather.today.precip_mm) }} mm{% if weather.today.precip_prob is not none %} ({{ weather.today.precip_prob }}%){% endif %} · now {{ weather.now.t|r }}°, feels {{ weather.now.feels|r }}°
+      {% else %}<span class="k">Weather</span><span class="empty">unavailable</span>{% endif %}
+    </div>
+    <h1>{{ paper_name }}<small>{{ tagline }}</small></h1>
+    <div class="ear right">
+      {% if weather %}
+      <span class="k">Daylight</span>
+      <b>{{ weather.today.daylight }}</b>
+      ☼ {{ weather.today.sunrise }} → {{ weather.today.sunset }}<br>
+      {{ "%+.0f"|format(weather.today.daylight_delta_min) }} min vs yesterday
+      {% if cal and cal.today %}<br>first: {{ cal.today[0].start or "all day" }} {{ cal.today[0].title|truncate(26) }}{% endif %}
+      {% else %}<span class="k">Daylight</span><span class="empty">—</span>{% endif %}
+    </div>
+  </header>
+
+  <div class="dateline"><b>{{ date_long }}</b><span>Edition for a readership of one</span><span>{{ errors|length }} source{{ '' if errors|length == 1 else 's' }} missing</span></div>
+
+  {% if no_model %}<div class="model-missing">The editor (model step) did not run — raw facts only in this edition.</div>{% endif %}
+  {% if day_summary %}<p class="morning-line">{{ day_summary }}</p>{% endif %}
+
+  <main class="front">
+    <div class="col">
+      {% if lead %}
+      <article class="lead">
+        <p class="kicker">{{ lead_section }} <em>{{ lead.outlet }}</em></p>
+        {% if lead.photo %}<figure class="photo"><a href="{{ lead.url }}"><img src="{{ lead.photo }}" alt=""></a><figcaption>{{ lead.photo_credit }}</figcaption></figure>{% endif %}
+        <h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+        <p class="deck">{{ lead.summary }}</p>
+      </article>
+      {% endif %}
+      <p class="kicker" style="margin-top:18px">Innlent <em>Iceland</em></p>
+      {% for s in iceland %}
+      <article class="story {{ 'has-photo' if s.photo }}">
+        {% if s.photo %}<figure class="photo"><img src="{{ s.photo }}" alt="" title="{{ s.photo_credit }}">{% if s.photo_credit.startswith("Illustration") %}<figcaption class="illus">illus.</figcaption>{% endif %}</figure>{% endif %}
+        <div><h3><a href="{{ s.url }}">{{ s.title }}</a></h3><p>{{ s.summary }}</p><span class="byline">{{ s.outlet }}</span></div>
+      </article>
+      {% else %}<p class="empty">{{ 'No further Icelandic stories.' if lead else 'No Icelandic stories ranked today.' }}</p>{% endfor %}
+    </div>
+
+    <div class="col">
+      <p class="kicker">Erlent <em>World</em></p>
+      {% for s in world %}
+      <article class="story {{ 'has-photo' if s.photo }}">
+        {% if s.photo %}<figure class="photo"><img src="{{ s.photo }}" alt="" title="{{ s.photo_credit }}">{% if s.photo_credit.startswith("Illustration") %}<figcaption class="illus">illus.</figcaption>{% endif %}</figure>{% endif %}
+        <div><h3><a href="{{ s.url }}">{{ s.title }}</a></h3><p>{{ s.summary }}</p><span class="byline">{{ s.outlet }}</span></div>
+      </article>
+      {% else %}<p class="empty">No world stories ranked today.</p>{% endfor %}
+    </div>
+
+    <aside class="col ledger">
+      <h4>Dagatal · Today</h4>
+      {% if cal %}
+        {% if cal.today or cal.tasks_today %}
+        <ul class="events">
+          {% for e in cal.today %}<li><span class="t">{{ 'all day' if e.all_day else e.start ~ '–' ~ e.end }}</span><span>{{ e.title }}{% if e.location %}<br><span class="cal">{{ e.location }}</span>{% endif %}</span></li>{% endfor %}
+          {% for t in cal.tasks_today %}<li><span class="t">task</span><span>{{ t.title }}</span></li>{% endfor %}
+        </ul>
+        {% else %}<p class="empty">Nothing scheduled.</p>{% endif %}
+        {% if cal.tomorrow %}<p class="note">Tomorrow: {{ cal.tomorrow|length }} event{{ '' if cal.tomorrow|length == 1 else 's' }}, first {{ cal.tomorrow[0].title }} at {{ cal.tomorrow[0].start or 'all day' }}.</p>{% endif %}
+      {% else %}<p class="empty">Calendar not connected.</p>{% endif %}
+
+      <h4>Framundan · Coming up</h4>
+      {% if cal and (cal.upcoming or cal.tasks_overdue) %}
+      <ul class="events almanac">
+        {% for t in cal.tasks_overdue %}<li><span class="when" style="color:var(--red)">overdue {{ -t.days }} d</span><span>{{ t.title }}</span></li>{% endfor %}
+        {% for e in cal.upcoming %}<li><span class="when">{{ e.date|d }}{% if e.start %} {{ e.start }}{% endif %}</span><span>{{ {'birthday':'🎂 ','holiday':'🎉 ','task':'🔔 '}.get(e.kind, '') }}{{ e.title }} <span class="cal">{{ 'tomorrow' if e.days == 1 else 'in ' ~ e.days ~ ' days' }}</span></span></li>{% endfor %}
+      </ul>
+      {% else %}<p class="empty">Nothing in the next {{ cal.lookahead_days if cal else 10 }} days.</p>{% endif %}
+
+      <h4>Líkaminn · Body</h4>
+      {% if garmin %}
+      {% set m = garmin.metrics %}{% set b = garmin.baseline_7d %}
+      {% macro delta(cur, base, unit='', invert=False, nd=0) -%}
+        {%- if cur is none %}—{% else %}{{ ("%." ~ nd ~ "f")|format(cur) }}{{ unit }}
+          {%- if base is not none %}{% set diff = cur - base %}{% if diff|abs >= (0.05 * (base|abs) if base else 0.5) %}<span class="delta {{ 'good' if (diff < 0) == invert and diff != 0 else 'bad' }}">{{ '↑' if diff > 0 else '↓' }}{{ ("%." ~ nd ~ "f")|format(diff|abs) }}</span>{% endif %}{% endif %}
+        {%- endif %}
+      {%- endmacro %}
+      <table>
+        <tr><td class="lbl">Sleep{% if garmin.sleep_is_stale %} <span class="delta">prev. night</span>{% endif %}</td><td>{{ delta(m.sleep_h, b.sleep_h, ' h', nd=1) }}{% if m.sleep_score %} · {{ m.sleep_score|r }}{% endif %}</td></tr>
+        {% if m.deep_min is not none %}<tr><td class="lbl">Stages</td><td>deep {{ m.deep_min }} · REM {{ m.rem_min }} · awake {{ m.awake_min }}</td></tr>{% endif %}
+        <tr><td class="lbl">Body Battery</td><td>{{ m.body_battery_now|r }}{% if m.body_battery_high is not none %} <span class="delta">peak {{ m.body_battery_high|r }} · low {{ m.body_battery_low|r }}</span>{% endif %}</td></tr>
+        <tr><td class="lbl">HRV</td><td>{{ delta(m.hrv_last_night, b.hrv_last_night, ' ms') }}{% if m.hrv_status %} <span class="delta">{{ m.hrv_status }}</span>{% endif %}</td></tr>
+        <tr><td class="lbl">Resting HR</td><td>{{ delta(m.resting_hr, b.resting_hr, ' bpm', invert=True) }}</td></tr>
+        <tr><td class="lbl">Stress</td><td>{{ delta(m.stress_avg, b.stress_avg, '', invert=True) }}</td></tr>
+        <tr><td class="lbl">Steps yesterday</td><td>{{ delta(m.steps, b.steps) }}{% if m.distance_km %} <span class="delta">{{ m.distance_km }} km</span>{% endif %}</td></tr>
+        {% if m.vo2max %}<tr><td class="lbl">VO₂max</td><td>{{ m.vo2max|r }}</td></tr>{% endif %}
+        <tr><td class="lbl">Last 7 days</td><td>{{ garmin.strength_7d }} strength · {{ garmin.walks_7d }} walks</td></tr>
+      </table>
+      {% if body_insight %}<p class="note">{{ body_insight }}</p>{% endif %}
+      {% else %}<p class="empty">Garmin unavailable.</p>{% endif %}
+
+      <h4>Síminn · Screen time</h4>
+      {% if screen and screen.total_minutes is not none %}
+      <table><tr><td class="lbl">Yesterday</td><td>{{ screen.total_minutes|hm }}{% if screen.avg_7d_minutes %} <span class="delta">avg {{ screen.avg_7d_minutes|hm }}</span>{% endif %}</td></tr></table>
+      <ul class="bars">
+        {% for a in top_apps[:6] %}<li><span>{{ a.name|truncate(14, true, '…') }}</span><span class="bar" style="width:{{ (100 * (a.minutes or 0) / max_app)|round }}%"></span><span class="n">{{ a.minutes }}m</span></li>{% endfor %}
+      </ul>
+      {% if screen_insight %}<p class="note">{{ screen_insight }}</p>{% endif %}
+      {% else %}<p class="empty">No phone data yet.</p>{% endif %}
+    </aside>
+  </main>
+
+  {% if training %}{% set tr = training %}
+  <section class="section training">
+    <p class="kicker">Æfing <em>Today's training</em></p>
+    <div class="tr-head">
+      <div>
+        <h2>{% if tr.readiness.level == 'recovery' %}Recovery day{% else %}{{ tr.session.name }} <span class="tr-focus">— {{ tr.session.focus }}</span>{% endif %}</h2>
+        <p class="tr-ready {{ tr.readiness.level }}"><b>{{ tr.readiness.level|capitalize }}</b>{% if tr.readiness.reasons %} ({{ tr.readiness.reasons|join(', ') }}){% endif %}. {{ tr.readiness.advice }}</p>
+        {% if training_note %}<p class="note">{{ training_note }}</p>{% endif %}
+        {% if tr.hint %}<p class="note">{{ tr.hint }}</p>{% endif %}
+      </div>
+      <div class="tr-week">
+        <span class="k">This week</span>
+        <b>{{ tr.week_stats.gym }}/{{ tr.week_stats.gym_target }}</b> gym · <b>{{ tr.week_stats.walks }}</b> walks <span class="delta">(target {{ tr.week_stats.walk_target[0] }}–{{ tr.week_stats.walk_target[1] }})</span><br><span class="delta">Block {{ tr.block }} · week {{ tr.week }}/4 — {{ tr.week_label }}</span>
+        {% if tr.last %}<br><span class="delta">last: {{ tr.last.session }} {{ tr.last.date|d }}{% if tr.last.back %} · back {{ tr.last.back }}/5{% endif %}</span>{% endif %}
+        <br><a class="tr-log" href="{{ tr.log_url_path }}">Log this session →</a>
+      </div>
+    </div>
+    {% if tr.exercises %}
+    <table class="tr-table">
+      <thead><tr><th class="tr-thumb"></th><th>Exercise</th><th>Sets × target</th><th>Load</th></tr></thead>
+      <tbody>
+      {% for e in tr.exercises %}
+        <tr><td class="tr-thumb">{% if e.media and e.media.gif %}<img src="/ex/{{ e.key }}/anim.gif" alt="" loading="lazy">{% elif e.media and e.media.frames %}<img src="/ex/{{ e.key }}/0.jpg" alt="" loading="lazy">{% endif %}</td><td><b>{{ e.name }}</b>{% if e.cue %}<br><span class="cue">{{ e.cue }}</span>{% endif %}</td>
+            <td>{{ e.sets }} × {{ e.target }}{{ '' if e.unit == 'reps' else ' ' ~ e.unit }}{{ ' /side' if e.per_side }}</td>
+            <td>{% if e.weight is not none %}{{ '%g'|format(e.weight) }} kg{{ ' each' if e.kind == 'db' and not e.per_side }}{{ ' assist' if e.kind == 'assist' }}{% else %}bw{% endif %}<br><span class="cue">RPE {{ e.rpe|round(1) }} · rest {{ e.rest }}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    <p class="tr-foot"><b>Conditioning:</b> {{ tr.session.conditioning }} · <b>Core (daily):</b> {% for c in tr.core %}{{ c.name.split(' (')[0] }} {{ c.sets }}×{{ c.hi }}{{ 's' if c.unit == 's' }}{{ '/side' if c.per_side }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+  </section>
+  {% endif %}
+
+  <section class="section">
+    <div class="grid2">
+      <div class="bulletin">
+        <p class="kicker">Öryggi <em>Security news</em></p>
+        {% for v in security %}
+        <div class="item">
+          {% if v.severity %}<span class="sev">{{ v.severity }}</span>{% endif %}
+          <h3><a href="{{ v.url }}">{{ v.title }}</a></h3><p>{{ v.summary }}</p><span class="byline">{{ v.id }}</span>
+        </div>
+        {% else %}<p class="empty">No major security news today.</p>{% endfor %}
+      </div>
+      <div class="wire">
+        <p class="kicker">Tækni <em>Tech wire</em></p>
+        {% for t in tech %}
+        <div class="item"><div><h3><a href="{{ t.url }}">{{ t.title }}</a><span class="src">{{ t.outlet }}</span></h3><p>{{ t.summary }}</p></div></div>
+        {% else %}<p class="empty">Nothing notable.</p>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Dagskrá <em>Listings</em></p>
+    {% if trending %}
+    <div class="posters">
+      {% for t in trending %}
+      <figure><a href="{{ t.url }}">{% if t.photo %}<img src="{{ t.photo }}" alt="">{% else %}<div class="ph">{{ '🎬' if t.type == 'movie' else '📺' }}</div>{% endif %}</a>
+        <figcaption>{{ t.title }}<span class="st">{{ t.year }}{% if t.status == 'on Jellyfin' %} · on Jellyfin{% elif t.status in ('requested','processing','partly on Jellyfin') %} · {{ t.status }}{% endif %}</span></figcaption></figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="grid2">
+      <div>
+        <h4 style="font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px">New on Jellyfin</h4>
+        {% set new = watch.new_on_jellyfin or [] %}
+        {% if new %}<ul class="listing">{% for n in new[:10] %}<li>{% if n.url %}<a href="{{ n.url }}">{% endif %}{% if n.kind == 'movie' %}🎬 {{ n.title }} ({{ n.year or '?' }}){% else %}📺 {{ n.show }} — {{ n.episodes }} new, up to {{ n.latest }}{% endif %}{% if n.url %}</a>{% endif %}</li>{% endfor %}</ul>
+        {% else %}<p class="empty">Nothing added in the last day.</p>{% endif %}
+      </div>
+      <div>
+        <h4 style="font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px">This week</h4>
+        {% set airing = watch.airing_this_week or [] %}{% set movies = watch.movies_this_week or [] %}
+        {% if airing or movies %}
+        <ul class="listing">
+          {% set shows = {} %}{% for e in airing %}{% set _ = shows.setdefault(e.show, []).append(e) %}{% endfor %}
+          {% for show, eps in shows.items() %}<li>{% if eps[0].url %}<a href="{{ eps[0].url }}">📺 {{ show }}</a>{% else %}📺 {{ show }}{% endif %} — {% if eps|length == 1 %}{{ eps[0].code }}, {{ eps[0].air }}{% else %}{{ eps|length }} episodes ({{ eps[0].code }}–{{ eps[-1].code }}){% endif %}{% if eps|selectattr('downloaded')|list %}<span class="ok">✓ {{ eps|selectattr('downloaded')|list|length }}/{{ eps|length }}</span>{% endif %}</li>{% endfor %}
+          {% for m in movies %}<li>{% if m.url %}<a href="{{ m.url }}">🎬 {{ m.title }} ({{ m.year }})</a>{% else %}🎬 {{ m.title }} ({{ m.year }}){% endif %} — digital {{ m.digital|d }}{% if m.downloaded %}<span class="ok">✓</span>{% endif %}</li>{% endfor %}
+        </ul>
+        {% else %}<p class="empty">Nothing scheduled.</p>{% endif %}
+        {% if watch.seerr and watch.seerr.pending_requests %}<p class="note">{{ watch.seerr.pending_requests }} request{{ '' if watch.seerr.pending_requests == 1 else 's' }} waiting for approval.</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    {% if errors or notes %}
+    <div class="errata">
+      <h5>Errata</h5>
+      <ul>{% for k, v in errors.items() %}<li><b>{{ k }}</b>: {{ v }}</li>{% endfor %}{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    <div class="colophon">
+      <span>{{ paper_name }} · No. {{ issue }} · set at {{ printed_at }} on homelab</span>
+      {% if usage.usage %}<span>Editor: {{ usage.model }} · {{ "{:,}".format((usage.usage.input_tokens or 0) + (usage.usage.cache_read_input_tokens or 0) + (usage.usage.cache_creation_input_tokens or 0)) }} in / {{ "{:,}".format(usage.usage.output_tokens or 0) }} out · {{ ((usage.duration_api_ms or 0) / 1000)|round|int }} s</span>{% endif %}
+      <span><a href="/archive">Archive</a></span>
+    </div>
+  </footer>
+</div>
+<nav class="appnav" aria-label="App">
+  <a href="/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg>Paper</a>
+  <a href="/log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>Train</a>
+  <a href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Archive</a>
+</nav>
+</body>
+</html>

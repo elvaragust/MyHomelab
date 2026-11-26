@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120e" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<title>Æfing · {{ s.name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eee3;--card:#fffdf8;--ink:#1b1917;--ink-2:#55504a;--ink-3:#8a8379;--line:#e2dacb;--chip:#ebe4d5;
+  --accent:#1b1917;--on-accent:#f3eee3;--good:#2f7a44;--warn:#b0472f;--done:#e7efe5;
+  --display:"Playfair Display",Georgia,serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px;--tap:48px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14120e;--card:#1f1c16;--ink:#efe8da;--ink-2:#bdb4a2;--ink-3:#8b8373;--line:#332e25;--chip:#2a261f;
+  --accent:#efe8da;--on-accent:#14120e;--good:#7cc58d;--warn:#e07a62;--done:#1e2a1f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ui);padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.top h1{font:900 26px/1.05 var(--display);margin:0}
+.top .date{color:var(--ink-3);font-size:13px;white-space:nowrap}
+.progress{height:4px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--good);transition:width .25s}
+.count{font-size:12.5px;color:var(--ink-2);margin-top:5px;display:flex;justify-content:space-between}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px 0}
+@media (max-width:380px){.step input{font-size:16px}.step{grid-template-columns:30px minmax(0,1fr) 30px}}
+/* session chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;text-decoration:none;background:var(--chip);color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:500;font-size:14px;min-height:40px;display:flex;align-items:center;gap:6px}
+.chips a.on{background:var(--accent);color:var(--on-accent)}
+.chips .dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+/* banners */
+.banner{border-radius:var(--r);padding:12px 14px;margin:0 0 12px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.banner b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.banner.light,.banner.recovery{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))} .banner.light b,.banner.recovery b{color:var(--warn)}
+.banner.good b{color:var(--good)}
+.toast{background:var(--good);color:#fff;border:0}
+.toast.err{background:var(--warn)}
+/* exercise cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 14px;overflow:hidden}
+.media{position:relative;aspect-ratio:16/10;background:#fff;overflow:hidden}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.05)}
+.media img.f1{animation:flip 1.6s steps(1,end) infinite}
+@keyframes flip{0%{opacity:0}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.media img.f1{animation:none;opacity:0}}
+.media .tag{position:absolute;left:10px;top:10px;background:rgba(27,25,23,.82);color:#f3eee3;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px}
+.noimg{aspect-ratio:auto;padding:14px;background:var(--chip);color:var(--ink-2);font-size:13.5px}
+.body{padding:12px 10px 12px}
+.title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.title h2{font:700 19px/1.2 var(--ui);margin:0}
+.pill{flex:0 0 auto;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.target{margin:6px 0 2px;font-size:14.5px;color:var(--ink-2)}
+.target strong{color:var(--ink)}
+.last{font-size:13px;color:var(--ink-3)}
+details{margin:8px 0 4px;font-size:14px;color:var(--ink-2)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;color:var(--ink-3)}
+details[open] summary::after{content:"－"}
+details .cue{font-style:italic;color:var(--ink);margin:0 0 6px}
+details ol{margin:0;padding-left:18px}
+details li{margin:3px 0}
+.gallery{position:relative;background:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative;aspect-ratio:16/10;background:#fff}
+.slides img{width:100%;height:100%;object-fit:contain;display:block}
+.slides figcaption{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.25);box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}
+.dots i.on{background:#1b1917}
+.nophoto{aspect-ratio:16/6;display:grid;place-items:center;color:var(--ink-3);font-size:14px;background:var(--chip);padding:0 16px;text-align:center}
+.gimg{position:absolute;top:8px;right:8px;background:rgba(27,25,23,.82);color:#f3eee3;text-decoration:none;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;min-height:32px;display:flex;align-items:center}
+.core-row{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:center;padding:12px 10px;cursor:pointer}
+.core-row small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.core-row input{position:absolute;opacity:0;pointer-events:none}
+.core-row input:checked + .check{background:var(--good);border-color:var(--good);color:#fff}
+.core-row input:focus-visible + .check{outline:2px solid var(--ink);outline-offset:2px}
+.core{display:grid;gap:0}
+.phase{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.slotl{margin:0 0 2px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:600;scroll-margin-top:110px}
+.swap summary{color:var(--ink-2)}
+.alts{display:grid;gap:8px;margin:6px 0 4px}
+.alts form{margin:0}
+.alts button{width:100%;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;min-height:56px}
+.alts img{width:64px;height:48px;object-fit:contain;background:#fff;border-radius:8px}
+.alts small{display:block;color:var(--ink-3);font-size:12.5px}
+.rate{border:0;margin:8px 0 2px;padding:0}
+.rate legend{font-size:13px;color:var(--ink-2);padding:0;margin-bottom:2px}
+.rate.first{background:color-mix(in srgb,var(--good) 10%,transparent);border-radius:12px;padding:8px 10px}
+.rate.first legend{font-weight:700;color:var(--ink)}
+.rate small{display:block;color:var(--ink-3);font-size:12px}
+.stars{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:30px;line-height:1;color:var(--line);cursor:pointer;padding:4px 3px;min-width:40px;text-align:center}
+.stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:#d4a017}
+.stars input:focus-visible + label{outline:2px solid var(--ink);border-radius:6px}
+/* set rows */
+.sets{margin-top:8px;display:grid;gap:8px}
+.set{display:grid;grid-template-columns:20px minmax(0,1.5fr) minmax(0,1fr) 46px;gap:6px;align-items:center;padding:6px;border-radius:12px;transition:background .15s}
+.set.is-done{background:var(--done)}
+.set .n{font-weight:700;color:var(--ink-3);text-align:center;font-size:14px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;height:var(--tap);overflow:hidden}
+.step button{border:0;background:transparent;height:100%;font-size:20px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.step button:active{background:var(--chip)}
+.step input{border:0;background:transparent;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;width:100%;min-width:0;padding:0;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:none}
+.step:focus-within{outline:2px solid var(--ink);outline-offset:1px}
+.unit{display:block;font-size:10.5px;color:var(--ink-3);text-align:center;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.bw{display:flex;align-items:center;justify-content:center;height:var(--tap);color:var(--ink-3);font-size:13px;border:1px dashed var(--line);border-radius:12px}
+.check{width:46px;height:var(--tap);border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;font-size:22px;color:transparent;transition:all .15s}
+.check[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.check:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* core + finish */
+.section-h{font:700 13px/1 var(--ui);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);margin:22px 0 10px}
+.core{display:grid;gap:10px}
+.core label{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer}
+.core label small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.core input{position:absolute;opacity:0;pointer-events:none}
+.core input:checked + .check{background:var(--good);border-color:var(--good);color:#fff}
+.core input:focus-visible + .check{outline:2px solid var(--ink);outline-offset:2px}
+.cond{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14.5px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale input{position:absolute;opacity:0}
+.scale span{display:grid;place-items:center;height:var(--tap);border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;cursor:pointer}
+.scale input:checked + span{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.scale input:focus-visible + span{outline:2px solid var(--warn);outline-offset:2px}
+.scale-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:4px}
+textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;min-height:80px;resize:vertical}
+textarea:focus{outline:2px solid var(--ink)}
+/* bottom: rest timer + save + nav */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(8px + env(safe-area-inset-bottom))}
+.dock .in{max-width:640px;margin:0 auto}
+.rest{display:none;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.rest.on{display:flex}
+.rest .bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.rest .bar i{display:block;height:100%;background:var(--ink);width:100%}
+.rest b{font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.rest button{border:0;background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.save{width:100%;height:52px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:17px;cursor:pointer}
+.nav{display:flex;justify-content:space-around;margin-top:8px}
+.nav a{flex:1;text-align:center;text-decoration:none;font-size:12px;color:var(--ink-3);padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:40px}
+.nav a.on{color:var(--ink);font-weight:600}
+.nav svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+{% macro gallery(ex) -%}
+{% set imgs = (ex.media.images if ex.media else []) %}{% set gif = (ex.media.gif if ex.media else none) %}{% set n = imgs|length + (1 if gif else 0) %}
+<div class="gallery">
+  {% if n %}
+  <div class="slides" tabindex="0" aria-label="{{ ex.name }} — swipe for more">
+    {% if gif %}<figure><img src="/ex/{{ ex.key }}/anim.gif" alt="{{ ex.name }} — animation" loading="lazy" width="640" height="400"><figcaption>animation · ExerciseDB</figcaption></figure>{% endif %}
+    {% for im in imgs %}<figure><img src="/ex/{{ ex.key }}/{{ loop.index0 }}.jpg" alt="{{ ex.name }} — photo {{ loop.index }} of {{ imgs|length }}" loading="lazy" width="640" height="400"><figcaption>{{ im.credit }}</figcaption></figure>{% endfor %}
+  </div>
+  {% if n > 1 %}<div class="dots" aria-hidden="true">{% for i in range(n) %}<i class="{{ 'on' if loop.first }}"></i>{% endfor %}</div>{% endif %}
+  {% else %}<div class="nophoto">No free photo for this one — tap Google Images.</div>{% endif %}
+  <a class="gimg" href="https://www.google.com/search?tbm=isch&amp;q={{ (ex.name.split(' (')[0] ~ ' exercise')|urlencode }}" target="_blank" rel="noopener">Google Images ↗</a>
+</div>
+{%- endmacro %}
+<header class="top">
+  <div class="top-row"><h1>{{ s.name }}</h1><span class="date">{{ date_long }}</span></div>
+  <div class="phase">Block {{ plan.block }} · Week {{ plan.week }} of 4 — <b>{{ plan.week_label }}</b></div>
+  {% if exercises %}<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="count"><span id="count">0 of {{ total_sets }} sets</span><span>~{{ s.minutes }} min · {{ s.focus }}</span></div>{% endif %}
+</header>
+
+<main class="wrap">
+  <nav class="chips" aria-label="Choose session">
+    {% for code, name in sessions %}<a href="/log?session={{ code }}" class="{{ 'on' if code == s.code }}">{% if code == suggested %}<span class="dot" title="next in rotation"></span>{% endif %}{{ name }}</a>{% endfor %}
+    <a href="/log?session=CORE" class="{{ 'on' if s.code == 'CORE' }}">Core + walk</a>
+  </nav>
+
+  {% if saved %}<div class="banner toast" role="status">✓ Saved — {{ saved }}. Tomorrow's paper picks it up.</div>{% endif %}
+  {% if error %}<div class="banner toast err" role="alert">{{ error }}</div>{% endif %}
+  {% if plan %}<div class="banner {{ plan.readiness.level }}"><b>{{ plan.readiness.level }}{% if plan.readiness.reasons %} · {{ plan.readiness.reasons|join(' · ') }}{% endif %}</b>{{ plan.readiness.advice }}</div>{% endif %}
+
+  <form method="post" action="/log" id="f">
+    <input type="hidden" name="session" value="{{ s.code }}">
+    <input type="hidden" name="date" value="{{ date }}">
+
+    {% for ex in exercises %}
+    <article class="card">
+      {{ gallery(ex) }}
+      <div class="body">
+        <p class="slotl" id="slot-{{ ex.slot }}">{{ ex.slot_label }}{% if ex.equip %} · {{ ex.equip }}{% endif %}{% if ex.main %} · main lift{% endif %}</p>
+        <div class="title"><h2>{{ ex.name }}</h2><span class="pill">{{ ex.sets }} × {{ ex.target }}{{ '' if ex.unit == 'reps' else ' ' ~ ex.unit }}{{ ' /side' if ex.per_side }}</span></div>
+        <p class="target">{% if ex.weight is not none %}Today <strong>{{ '%g'|format(ex.weight) }} kg</strong>{{ ' each' if ex.kind == 'db' and not ex.per_side }}{{ ' assistance' if ex.kind == 'assist' }} · {% endif %}{{ ex.note }} · rest {{ ex.rest }}</p>
+        {% if ex.last %}<p class="last">Last time ({{ ex.last_date }}): {% for st in ex.last %}{{ '%g'|format(st.weight) if st.weight is not none else 'bw' }}×{{ '%g'|format(st.reps) }}{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
+        {% if ex.cue or (ex.media and ex.media.steps) %}
+        <details><summary>How to do it</summary>
+          {% if ex.cue %}<p class="cue">{{ ex.cue }}</p>{% endif %}
+          {% if ex.media and ex.media.steps %}<ol>{% for st in ex.media.steps %}<li>{{ st }}</li>{% endfor %}</ol>{% endif %}
+        </details>
+        {% endif %}
+        {% if not ex.rating %}
+        <fieldset class="rate first">
+          <legend>New exercise — how do you like it?</legend>
+          <div class="stars">{% for v in range(5, 0, -1) %}<input type="radio" id="r-{{ ex.key }}-{{ v }}" name="rate_{{ ex.key }}" value="{{ v }}"><label for="r-{{ ex.key }}-{{ v }}" title="{{ v }} star{{ 's' if v > 1 }}">★</label>{% endfor %}</div>
+          <small>Asked once. Liked ones come up more often, 1★ ones are dropped.</small>
+        </fieldset>
+        {% endif %}
+        {% if ex.alts %}
+        <details class="swap"><summary>⇄ Swap (machine busy?)</summary>
+          <div class="alts">{% for a in ex.alts %}
+            <form method="post" action="/log/swap"><input type="hidden" name="session" value="{{ s.code }}"><input type="hidden" name="slot" value="{{ ex.slot }}"><input type="hidden" name="key" value="{{ a.key }}">
+              <button type="submit"><img src="/ex/{{ a.key }}/anim.gif" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>{{ a.name }}</b><small>{{ a.equip }}{% if a.rating %} · {{ '★' * a.rating }}{% endif %}</small></span></button></form>
+          {% endfor %}</div>
+        </details>
+        {% endif %}
+        <div class="sets">
+          {% for i in range(ex.sets) %}{% set n = i + 1 %}
+          <div class="set" data-set>
+            <span class="n">{{ n }}</span>
+            {% if ex.weight is not none %}
+            <div><div class="step"><button type="button" data-d="-0.5" aria-label="less weight">−</button><input type="number" inputmode="decimal" step="0.5" name="w_{{ ex.key }}_{{ n }}" value="{{ '%g'|format(ex.weight) if ex.weight is not none else 10 }}" aria-label="{{ ex.name }} set {{ n }} weight"><button type="button" data-d="0.5" aria-label="more weight">+</button></div><span class="unit">kg</span></div>
+            {% else %}<div><div class="bw">bodyweight</div><span class="unit">&nbsp;</span></div>{% endif %}
+            <div><div class="step"><button type="button" data-d="-1" aria-label="fewer">−</button><input type="number" inputmode="numeric" step="1" name="r_{{ ex.key }}_{{ n }}" value="{{ ex.prefill_reps }}" aria-label="{{ ex.name }} set {{ n }} {{ ex.unit }}"><button type="button" data-d="1" aria-label="more">+</button></div><span class="unit">{{ 'reps' if ex.unit == 'reps' else ex.unit }}</span></div>
+            <div><button type="button" class="check" aria-pressed="false" aria-label="mark set {{ n }} done" data-rest="{{ 150 if ex.main else 75 }}">✓</button><input type="hidden" name="d_{{ ex.key }}_{{ n }}" value=""><span class="unit">&nbsp;</span></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+
+    <h3 class="section-h">Core · every day</h3>
+    <div class="core">
+      {% for c in core %}
+      <article class="card">
+        {{ gallery(c) }}
+        <label class="core-row"><span><b>{{ c.name }}</b><small>{{ c.sets }} × {{ c.target }} {{ 'reps' if c.unit == 'reps' else c.unit }}{{ ' / side' if c.per_side }}{% if c.cue %} · {{ c.cue }}{% endif %}</small></span>
+          <input type="checkbox" name="core_{{ c.key }}" value="1"><span class="check" aria-hidden="true">✓</span></label>
+      </article>
+      {% endfor %}
+    </div>
+    {% if s.conditioning %}<h3 class="section-h">Conditioning</h3><div class="cond">{{ s.conditioning }}</div>{% endif %}
+
+    <h3 class="section-h">How did the back feel?</h3>
+    <div class="scale" role="radiogroup" aria-label="Back feel 1 to 5">{% for v in range(1, 6) %}<label><input type="radio" name="back" value="{{ v }}" required><span>{{ v }}</span></label>{% endfor %}</div>
+    <div class="scale-l"><span>pain</span><span>perfect</span></div>
+    <h3 class="section-h">Energy</h3>
+    <div class="scale" role="radiogroup" aria-label="Energy 1 to 5">{% for v in range(1, 6) %}<label><input type="radio" name="energy" value="{{ v }}"><span>{{ v }}</span></label>{% endfor %}</div>
+    <div class="scale-l"><span>flat</span><span>great</span></div>
+    <h3 class="section-h">Notes</h3>
+    <textarea name="notes" placeholder="Swaps, anything that felt off, how the intervals went"></textarea>
+  </form>
+</main>
+
+<div class="dock"><div class="in">
+  <div class="rest" id="rest" aria-live="polite"><span>Rest</span><div class="bar"><i id="restbar"></i></div><b id="restt">1:30</b><button type="button" id="restx">Skip</button></div>
+  <button class="save" type="submit" form="f">Finish &amp; save</button>
+  <nav class="nav" aria-label="App">
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg>Paper</a>
+    <a href="/log" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>Train</a>
+    <a href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Archive</a>
+  </nav>
+</div></div>
+
+<script>
+(() => {
+  const total = document.querySelectorAll('[data-set]').length;
+  const prog = document.getElementById('prog'), count = document.getElementById('count');
+  const update = () => { const d = document.querySelectorAll('.set.is-done').length; if (prog) prog.style.width = (total ? 100 * d / total : 0) + '%'; if (count) count.textContent = d + ' of ' + total + ' sets'; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-d]');
+    if (b) { const inp = b.parentElement.querySelector('input'); const min = inp.name.startsWith('w_') ? -200 : 0;
+      inp.value = Math.max(min, Math.round((parseFloat(inp.value || '0') + parseFloat(b.dataset.d)) * 100) / 100); inp.dispatchEvent(new Event('input', {bubbles: true})); return; }
+    const c = e.target.closest('button.check');
+    if (c) { const row = c.closest('[data-set]'); const on = c.getAttribute('aria-pressed') !== 'true';
+      c.setAttribute('aria-pressed', on); row.classList.toggle('is-done', on); row.querySelector('input[name^="d_"]').value = on ? '1' : '';
+      if (on) startRest(parseInt(c.dataset.rest || '90', 10)); if (on && navigator.vibrate) navigator.vibrate(20); update(); }
+  });
+  // rest timer
+  const rest = document.getElementById('rest'), bar = document.getElementById('restbar'), tt = document.getElementById('restt'); let tmr, end, dur;
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  function tick() { const left = Math.max(0, Math.round((end - Date.now()) / 1000)); tt.textContent = fmt(left); bar.style.width = (100 * left / dur) + '%';
+    if (left <= 0) { clearInterval(tmr); rest.classList.remove('on'); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } }
+  function startRest(s) { dur = s; end = Date.now() + s * 1000; rest.classList.add('on'); clearInterval(tmr); tick(); tmr = setInterval(tick, 500); }
+  document.getElementById('restx').onclick = () => { clearInterval(tmr); rest.classList.remove('on'); };
+  // keep unsaved input if the page is reloaded / phone locks
+  const key = 'log-{{ date }}-{{ s.code }}', f = document.getElementById('f');
+  try { const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (saved && !{{ 'true' if saved else 'false' }}) { for (const [n, v] of Object.entries(saved)) { const el = f.elements[n]; if (!el) continue;
+        if (el instanceof RadioNodeList) { for (const r of el) r.checked = r.value === v; } else if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+        if (n.startsWith('d_') && v) { const row = f.querySelector(`input[name="${n}"]`).closest('[data-set]'); row.classList.add('is-done'); row.querySelector('button.check').setAttribute('aria-pressed', 'true'); } } }
+    if ({{ 'true' if saved else 'false' }}) localStorage.removeItem(key);
+  } catch (e) {}
+  const persist = () => { try { const o = {}; for (const el of f.elements) { if (!el.name || el.type === 'hidden' && !el.name.startsWith('d_')) continue;
+      if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; } else if (el.type === 'checkbox') o[el.name] = el.checked; else o[el.name] = el.value; }
+      localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} };
+  f.addEventListener('input', persist); document.addEventListener('click', () => setTimeout(persist, 0));
+  document.querySelectorAll('.slides').forEach(sl => { const dots = sl.parentElement.querySelectorAll('.dots i'); if (!dots.length) return;
+    sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / sl.clientWidth); dots.forEach((d, j) => d.classList.toggle('on', i === j)); }, {passive: true}); });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+	"Name": "Homelab",
+	"Version": "0.2.0.0",
+	"Author": "homelab",
+	"Actions": [
+		{
+			"Name": "Homelab metric",
+			"UUID": "com.example.homelab.metric",
+			"Icon": "imgs/actions/metric/icon",
+			"Tooltip": "Live homelab status: overall health, CPU, RAM, disks, Jellyfin, downloads, Minecraft, backup. Press to open its page.",
+			"PropertyInspectorPath": "ui/homelab-metric.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/metric/key"
+				}
+			]
+		},
+		{
+			"Name": "Homelab service",
+			"UUID": "com.example.homelab.service",
+			"Icon": "imgs/actions/service/icon",
+			"Tooltip": "Up/down status of one container. Press to open its page, hold for one second to restart it.",
+			"PropertyInspectorPath": "ui/homelab-service.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/service/key"
+				}
+			]
+		},
+		{
+			"Name": "Homelab command",
+			"UUID": "com.example.homelab.command",
+			"Icon": "imgs/actions/command/icon",
+			"Tooltip": "Runs a one-shot command on the homelab, such as a Jellyfin library scan.",
+			"PropertyInspectorPath": "ui/homelab-command.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/command/key"
+				}
+			]
+		},
+		{
+			"Name": "PC metric",
+			"UUID": "com.example.homelab.pc",
+			"Icon": "imgs/actions/pc/icon",
+			"Tooltip": "Live stats of this PC: CPU, RAM, GPU, disk space, network speed, uptime. Press to open Task Manager.",
+			"PropertyInspectorPath": "ui/pc-metric.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/pc/key"
+				}
+			]
+		},
+		{
+			"Name": "Ping",
+			"UUID": "com.example.homelab.ping",
+			"Icon": "imgs/actions/ping/icon",
+			"Tooltip": "Latency to a host (router, game server, 1.1.1.1) with a graph. Press to measure now.",
+			"PropertyInspectorPath": "ui/ping.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/ping/key"
+				}
+			]
+		},
+		{
+			"Name": "Counter",
+			"UUID": "com.example.homelab.counter",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Death / win counter. Press adds one, hold for one second resets.",
+			"PropertyInspectorPath": "ui/counter.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key"
+				}
+			]
+		},
+		{
+			"Name": "Timer / stopwatch",
+			"UUID": "com.example.homelab.timer",
+			"Icon": "imgs/actions/timer/icon",
+			"Tooltip": "Countdown or stopwatch. Press starts and pauses, hold for one second resets.",
+			"PropertyInspectorPath": "ui/timer.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/timer/key"
+				}
+			]
+		},
+		{
+			"Name": "Clock",
+			"UUID": "com.example.homelab.clock",
+			"Icon": "imgs/actions/clock/icon",
+			"Tooltip": "Time and date.",
+			"PropertyInspectorPath": "ui/clock.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/clock/key"
+				}
+			]
+		},
+		{
+			"Name": "PC power",
+			"UUID": "com.example.homelab.power",
+			"Icon": "imgs/actions/power/icon",
+			"Tooltip": "Lock, sleep, restart or shut down this PC. Hold for one second.",
+			"PropertyInspectorPath": "ui/power.html",
+			"UserTitleEnabled": false,
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/power/key"
+				}
+			]
+		}
+	],
+	"Category": "Homelab",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Live widgets for the homelab server and this PC, plus gaming keys: ping, counter, timer, clock, power.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"UUID": "com.example.homelab"
+}

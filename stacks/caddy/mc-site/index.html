@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab Minecraft</title>
+<style>
+  :root { --bg:#f6f7f9; --fg:#1d232b; --muted:#5b6672; --card:#fff; --accent:#2f7d4f; --border:#e2e6ea; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181d; --fg:#e7ebef; --muted:#9aa6b2; --card:#1c2128; --accent:#4cbb7a; --border:#2b323b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:12px 20px; border-radius:8px; }
+  ol { padding-left: 1.2rem; margin: 0; } li { margin: 6px 0; }
+  code { background: var(--bg); border:1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-size: .92em; }
+  .muted { color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Homelab Minecraft</h1>
+  <p class="sub">Better MC 5 + Create Aeronautics · Minecraft 1.21.1 (NeoForge)</p>
+
+  <div class="card">
+    <a class="btn" href="/homelab-bmc5-aero.mrpack" download>Download modpack (.mrpack)</a>
+    <p class="muted">≈ 33 MB · about 260 mods are downloaded by the launcher during import</p>
+  </div>
+
+  <div class="card">
+    <strong>How to join</strong>
+    <ol>
+      <li>Click <strong>Download modpack</strong> above.</li>
+      <li>Install and open the free <a href="https://modrinth.com/app">Modrinth App</a>, and sign in with your Microsoft (Minecraft Java) account.</li>
+      <li>Click <strong>+</strong> (add instance) → <strong>Import from file</strong> → choose the downloaded <code>homelab-bmc5-aero.mrpack</code>.</li>
+      <li>You'll see an <em>"Unknown files"</em> warning — that's expected (the Better MC pack bundles a few mods that are only on CurseForge). Click <strong>Install anyway</strong>.</li>
+      <li>Open the instance's settings → <strong>Java and memory</strong> → give it at least <strong>8 GB</strong> RAM.</li>
+      <li>Press <strong>Play</strong> (first start takes a few minutes) → <strong>Multiplayer</strong> → <strong>Homelab</strong> is already in the list (address <code>mc.example.com</code>).</li>
+      <li>Ask the server owner to whitelist your Minecraft name.</li>
+    </ol>
+  </div>
+
+  <p class="muted">If you get a "mod mismatch" error, the pack was updated — download it again and re-import.</p>
+</main>
+</body>
+</html>

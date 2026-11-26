@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+	<head lang="en">
+		<meta charset="utf-8" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Show">
+			<sdpi-select setting="metric" default="cpu">
+				<option value="cpu">CPU usage</option>
+				<option value="ram">Memory usage</option>
+				<option value="gpu">GPU usage</option>
+				<option value="gputemp">GPU temperature (NVIDIA)</option>
+				<option value="vram">GPU memory</option>
+				<option value="disk">Disk space</option>
+				<option value="netdown">Download speed</option>
+				<option value="netup">Upload speed</option>
+				<option value="uptime">Uptime</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Drive (disk only)">
+			<sdpi-textfield setting="drive" placeholder="C:"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="On press">
+			<sdpi-select setting="onPress" default="taskmgr">
+				<option value="taskmgr">Open Task Manager</option>
+				<option value="none">Nothing</option>
+			</sdpi-select>
+		</sdpi-item>
+	</body>
+</html>

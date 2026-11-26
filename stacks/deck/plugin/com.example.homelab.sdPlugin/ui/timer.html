@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+	<head lang="en">
+		<meta charset="utf-8" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Type">
+			<sdpi-select setting="mode" default="countdown">
+				<option value="countdown">Countdown</option>
+				<option value="stopwatch">Stopwatch</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Minutes">
+			<sdpi-textfield setting="minutes" placeholder="5 (countdown only, 0.5 = 30 s)"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Label">
+			<sdpi-textfield setting="label" placeholder="TIMER" maxlength="11"></sdpi-textfield>
+		</sdpi-item>
+	</body>
+</html>

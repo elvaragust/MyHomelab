@@ -1,0 +1,27 @@
+{
+  "name": "homelab-deck-plugin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/icons.mjs && tsc --noEmit && rollup -c",
+    "validate": "streamdeck validate com.example.homelab.sdPlugin",
+    "pack": "npm run build && streamdeck validate com.example.homelab.sdPlugin && streamdeck pack com.example.homelab.sdPlugin --output dist --force",
+    "preview": "node scripts/preview.mjs",
+    "smoke": "node scripts/mock-deck.mjs"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.4",
+    "@elgato/utils": "0.6.2"
+  },
+  "devDependencies": {
+    "@elgato/cli": "1.10.4",
+    "@resvg/resvg-js": "2.6.2",
+    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-typescript": "12.3.1",
+    "@types/node": "26.6.6",
+    "rollup": "4.68.2",
+    "tslib": "2.9.1",
+    "typescript": "5.9.3"
+  }
+}

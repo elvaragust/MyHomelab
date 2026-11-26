@@ -1,0 +1,7 @@
+[Unit]
+Description=Discord alert: %i failed
+
+[Service]
+Type=oneshot
+User=homelab
+ExecStart=/bin/bash -c '/srv/homelab/backup/notify.sh ":rotating_light: **%i failed** on %H — check: journalctl -u %i -n 50"'
