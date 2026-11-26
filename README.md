@@ -35,10 +35,10 @@ a Stream Deck control panel and a personal morning newspaper, all defined in thi
 |:-:|---|---|
 | 🎬 | **Media server** | Jellyfin with **Intel QuickSync** hardware transcoding (HEVC 10-bit + HDR tone-mapping, ~10× realtime on an iGPU) |
 | 🤖 | **Hands-off downloads** | Request → Seerr / Discord bot → Radarr/Sonarr → qBittorrent **locked inside a VPN** → hardlinked into the library |
-| 🛡️ | **Security first** | Only port 443 + the game port are open. Admin UIs are reachable **only over Tailscale**. CrowdSec bans scanners at the proxy |
+| 🛡️ | **Security first** | Only the public apps are exposed. Admin UIs are reachable **only over Tailscale**. CrowdSec bans scanners at the proxy |
 | 📊 | **Monitoring** | Uptime Kuma, SMART disk health, a Homepage dashboard, image-update alerts, and a dead-man's switch, all reporting to Discord |
 | 💾 | **Backups** | restic → Google Drive twice a week with retention + integrity checks. **The restore has been tested** |
-| ⛏️ | **Minecraft** | Custom NeoForge modpack built by a script, auto-pauses when empty, firewall only lets in players from my country |
+| ⛏️ | **Minecraft** | Custom NeoForge modpack built by a script, auto-pauses when empty, whitelist-only |
 | 🎛️ | **Stream Deck plugin** | My own TypeScript plugin: live server stats on the keys, hold a key to restart a service |
 | 📰 | **Morning newspaper** | A self-built daily brief: weather, calendar, Garmin health, news, security news and a training plan, written by an LLM, served as a mobile web app |
 
@@ -57,7 +57,7 @@ flowchart LR
         me["🧑‍💻 Me<br/>laptop / desktop / phone"]
     end
 
-    router["📡 Router<br/>forwards only :443 + :25565"]
+    router["📡 Router"]
 
     subgraph Box["🖥️ Debian 13 server"]
         caddy["🔒 Caddy + CrowdSec<br/>HTTPS / Let's Encrypt"]
@@ -97,7 +97,7 @@ double disk usage). If the VPN tunnel drops, qBittorrent has **no internet at al
 <table>
 <tr><th>Stack</th><th>Services</th><th>Reachable from</th></tr>
 <tr><td>🔒 <a href="stacks/caddy"><b>caddy</b></a></td>
-<td>Caddy (custom build with CrowdSec bouncer) · CrowdSec · Cloudflare DDNS</td><td>🌍 Public :443</td></tr>
+<td>Caddy (custom build with CrowdSec bouncer) · CrowdSec · Cloudflare DDNS</td><td>🌍 Public (HTTPS)</td></tr>
 <tr><td>🎬 <a href="stacks/jellyfin"><b>jellyfin</b></a></td>
 <td>Jellyfin + Intro Skipper, Jellyfin Enhanced, Playback Reporting, TMDb Box Sets, Trakt</td><td>🌍 Public (HTTPS)</td></tr>
 <tr><td>⬇️ <a href="stacks/downloads"><b>downloads</b></a></td>
@@ -105,7 +105,7 @@ double disk usage). If the VPN tunnel drops, qBittorrent has **no internet at al
 <tr><td>📊 <a href="stacks/monitoring"><b>monitoring</b></a></td>
 <td>Uptime Kuma · Scrutiny · Homepage · Diun · Healthchecks heartbeat · Docker socket-proxy</td><td>🔐 Tailnet</td></tr>
 <tr><td>⛏️ <a href="stacks/minecraft"><b>minecraft</b></a></td>
-<td>itzg/minecraft-server, Better MC 5 + Create Aeronautics (NeoForge 1.21.1)</td><td>🌍 Public :25565 (geo-allowlisted)</td></tr>
+<td>itzg/minecraft-server, Better MC 5 + Create Aeronautics (NeoForge 1.21.1)</td><td>🌍 Public (whitelist)</td></tr>
 <tr><td>🎛️ <a href="stacks/deck"><b>deck</b></a></td>
 <td>deck-api (Python, stdlib only) + Stream Deck plugin (TypeScript)</td><td>🔐 Tailnet + token</td></tr>
 <tr><td>📰 <a href="stacks/brief"><b>brief</b></a></td>
@@ -164,16 +164,14 @@ Once a day it finds media that hasn't been touched for a year and posts it in Di
 </details>
 
 <details>
-<summary><b>⛏️ Minecraft modpack builder + geo firewall</b> (<code>stacks/minecraft</code>, <code>system/</code>)</summary>
+<summary><b>⛏️ Minecraft modpack builder</b> (<code>stacks/minecraft</code>)</summary>
 
 <br>
 
 - [`build_pack.py`](stacks/minecraft/pack/build_pack.py) takes an upstream modpack, bumps the loader, updates and removes
   specific mods, pre-fills the server address and outputs one `.mrpack`. The server installs from that file and
   players import the same one.
-- The server **auto-pauses** when empty. Scanner bots kept waking it 400+ times a day, so
-  [`mc-blocklist.sh`](system/mc-blocklist.sh) adds an iptables `DOCKER-USER` chain that only lets in IP ranges from
-  my country (from RIPE data) plus LAN/tailnet.
+- The server **auto-pauses** when nobody is online and wakes up when a player connects.
 </details>
 
 <details>
@@ -215,7 +213,7 @@ MyHomelab/
 ├── 📚 homelab.md              # original research report that led to the plan
 ├── 💾 backup/                 # restic script, systemd service/timer, Discord failure hook
 ├── 📖 docs/                   # base OS setup, disaster recovery, Stream Deck, daily brief
-├── ⚙️ system/                 # host-level systemd drop-ins + Minecraft geo-firewall
+├── ⚙️ system/                 # host-level systemd drop-ins
 └── 📦 stacks/
     ├── caddy/                 # reverse proxy, CrowdSec, DDNS, modpack download page
     ├── jellyfin/              # media server + helper script
